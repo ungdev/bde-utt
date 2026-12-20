@@ -19,14 +19,16 @@
 
     <!-- Why Partnerships Section -->
     <div class="mb-5">
-        {% include "partials/title.html" with title="Pourquoi des partenariats ?" %}
+        {% include "partials/title.html" with title=content.why_title|default:"Pourquoi des partenariats ?"|editable_textarea:editable_textareas.why_title %}
 
         {% include "partners/cards/why.html" %}
     </div>
 
     <!-- Partners Grid Section -->
     <div class="mb-5">
-        {% include "partials/title.html" with title="Nos Partenaires" %}
+        {% include "partials/title.html" with title=content.partners_title|default:"Nos Partenaires"|editable_textarea:editable_textareas.partners_title %}
+
+        {% include "partials/admin_edit_button.html" with label="Éditer les partenaires" %}
 
         <div class="row g-4">
             {% for item in partners_qs %}
@@ -38,7 +40,7 @@
     </div>
 
     <!-- CTA Section -->
-    {% with title="Intéressé pour devenir partenaire ?" description="Nous cherchons toujours de nouveaux partenaires pour enrichir l'expérience étudiante. N'hésitez pas à nous contacter !" %}
+    {% with title=content.cta_title|default:"Intéressé pour devenir partenaire ?"|safe|editable_textarea:editable_textareas.cta_title description=content.cta_description|default:"Nous cherchons toujours de nouveaux partenaires pour enrichir l'expérience étudiante. N'hésitez pas à nous contacter !"|safe|editable_textarea:editable_textareas.cta_description %}
     {% include "partials/cta.html" %}
     {% endwith %}
 

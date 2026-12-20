@@ -7,8 +7,8 @@
 <div class="container py-5">
 
     <!-- Hero Section -->
-    {% with title="Adhésion au BDE UTT" %}
-    {% with subtitle="La cotisation, c'est ta contribution pour faire vivre les événements, les clubs et les services qui rythment l'année à l'UTT." %}
+    {% with title=content.hero_title|default:"Adhésion au BDE UTT"|editable_textarea:editable_textareas.hero_title %}
+    {% with subtitle=content.hero_subtitle|default:"La cotisation, c'est ta contribution pour faire vivre les événements, les clubs et les services qui rythment l'année à l'UTT."|editable_textarea:editable_textareas.hero_subtitle %}
     {% include "partials/hero.html" %}
     {% endwith %}{% endwith %}
 
@@ -20,9 +20,8 @@
     <!-- Why Membership Matters -->
     <div class="mb-5">
         <div class="text-center mb-4">
-            {% include "partials/title.html" with title="Pourquoi cotiser ?" %}
-            <p class="text-muted mb-0">La cotisation est une participation financière qui te permet de profiter
-                pleinement de la vie étudiante.</p>
+            {% include "partials/title.html" with title=content.why_title|default:"Pourquoi cotiser ?"|editable_textarea:editable_textareas.why_title %}
+            <p class="text-muted mb-0">{{ content.why_description|default:"La cotisation est une participation financière qui te permet de profiter pleinement de la vie étudiante."|safe|editable_textarea:editable_textareas.why_description }}</p>
         </div>
 
         <div class="col-md-6 col-lg-6">
@@ -33,23 +32,22 @@
 
     <!-- Main Advantages -->
     <div class="text-center mb-4">
-        {% include "partials/title.html" with title="Les avantages de la cotisation" %}
-        <p class="text-muted mb-0">Le principe est simple : ta cotisation permet au BDE de fonctionner, et tu en
-            profites directement toute l'année.</p>
+        {% include "partials/title.html" with title=content.benefits_title|default:"Les avantages de la cotisation"|editable_textarea:editable_textareas.benefits_title %}
+        <p class="text-muted mb-0">{{ content.benefits_description|default:"Le principe est simple : ta cotisation permet au BDE de fonctionner, et tu en profites directement toute l'année."|safe|editable_textarea:editable_textareas.benefits_description }}</p>
     </div>
 
     <div class="row g-4">
 
         <div class="col-md-6 col-lg-4">
-            {% include "partials/cards/light.html" with title="Activité des clubs" text="Tu as accès à l'ensemble des activités organisées par les clubs du BDE." %}
+            {% include "partials/cards/light.html" with title=content.benefit_clubs_title|default:"Activité des clubs"|editable_textarea:editable_textareas.benefit_clubs_title text=content.benefit_clubs_description|default:"Tu as accès à l'ensemble des activités organisées par les clubs du BDE."|editable_textarea:editable_textareas.benefit_clubs_description %}
         </div>
 
         <div class="col-md-6 col-lg-4">
-            {% include "partials/cards/light.html" with title="Réductions étudiantes" text="Tu bénéficies de tarifs réduits sur les soirées, événements et opérations partenaires." %}
+            {% include "partials/cards/light.html" with title=content.benefit_discounts_title|default:"Réductions étudiantes"|editable_textarea:editable_textareas.benefit_discounts_title text=content.benefit_discounts_description|default:"Tu bénéficies de tarifs réduits sur les soirées, événements et opérations partenaires."|editable_textarea:editable_textareas.benefit_discounts_description %}
         </div>
 
         <div class="col-md-6 col-lg-4">
-            {% include "partials/cards/light.html" with title="Services du BDE" text="Tu profites des services du BDE : achats au foyer, prêt de matériel et accès au Zeshop." %}
+            {% include "partials/cards/light.html" with title=content.benefit_services_title|default:"Services du BDE"|editable_textarea:editable_textareas.benefit_services_title text=content.benefit_services_description|default:"Tu profites des services du BDE : achats au foyer, prêt de matériel et accès au Zeshop."|editable_textarea:editable_textareas.benefit_services_description %}
         </div>
     </div>
 
@@ -57,40 +55,40 @@
     <div class="row">
 
         <div class="col-md-6 col-lg-6 mb-5">
-            {% include "partials/title.html" with title="Comment cotiser en ligne ?" %}
+            {% include "partials/title.html" with title=content.online_title|default:"Comment cotiser en ligne ?"|editable_textarea:editable_textareas.online_title %}
 
             <div class="row g-4">
                 <!-- Step 1 -->
                 <div class="col-md-6 col-lg-6">
-                    {% include "partials/cards/step.html" with step="1" title="Paiement sur le SIEP" description="Sur le siep, dans inscription administrative → paiement des adhésions" cta_label="Accéderer au SIEP" cta_url="https://siep.utt.fr" cta_target="_blank" %}
+                    {% include "partials/cards/step.html" with step="1" title=content.online_step_1_title|default:"Paiement sur le SIEP"|editable_textarea:editable_textareas.online_step_1_title description=content.online_step_1_description|default:"Sur le SIEP, dans inscription administrative → paiement des adhésions"|editable_textarea:editable_textareas.online_step_1_description cta_label=content.online_step_1_button|default:"Accéder au SIEP"|editable_textarea:editable_textareas.online_step_1_button cta_url="https://siep.utt.fr" cta_target="_blank" %}
                 </div>
 
                 <!-- Step 2 -->
                 <div class="col-md-6 col-lg-6">
-                    {% include "partials/cards/step.html" with step="2" title="Mise à jour de ta carte" description="Passe au Rideau chercher ta pastille cotisant du semestre !" %}
+                    {% include "partials/cards/step.html" with step="2" title=content.online_step_2_title|default:"Mise à jour de ta carte"|editable_textarea:editable_textareas.online_step_2_title description=content.online_step_2_description|default:"Passe au Rideau chercher ta pastille cotisant du semestre !"|editable_textarea:editable_textareas.online_step_2_description %}
                 </div>
             </div>
         </div>
 
         <div class="col-md-6 col-lg-6 mb-5">
-            {% include "partials/title.html" with title="Comment cotiser sur place ?" %}
+            {% include "partials/title.html" with title=content.in_person_title|default:"Comment cotiser sur place ?"|editable_textarea:editable_textareas.in_person_title %}
 
             <div class="row g-4">
                 <!-- Step 1 -->
                 <div class="col-md-6 col-lg-6">
-                    {% include "partials/cards/step.html" with step="1" title="Paiement au Rideau" description="Paiment par carte banquaire." %}
+                    {% include "partials/cards/step.html" with step="1" title=content.in_person_step_1_title|default:"Paiement au Rideau"|editable_textarea:editable_textareas.in_person_step_1_title description=content.in_person_step_1_description|default:"Paiement par carte bancaire."|editable_textarea:editable_textareas.in_person_step_1_description %}
                 </div>
 
                 <!-- Step 2 -->
                 <div class="col-md-6 col-lg-6">
-                    {% include "partials/cards/step.html" with step="2" title="Mise à jour de ta carte" description="Passe au Rideau chercher ta pastille cotisant du semestre !" %}
+                    {% include "partials/cards/step.html" with step="2" title=content.in_person_step_2_title|default:"Mise à jour de ta carte"|editable_textarea:editable_textareas.in_person_step_2_title description=content.in_person_step_2_description|default:"Passe au Rideau chercher ta pastille cotisant du semestre !"|editable_textarea:editable_textareas.in_person_step_2_description %}
                 </div>
             </div>
         </div>
 
         <p class="text-center mb-5">
-            <strong>Tu es boursier ?</strong>
-            Penses à apporter une preuve de ton statut pour valider ta réduction.
+            <strong>{{ content.scholarship_title|default:"Tu es boursier ?"|safe|editable_textarea:editable_textareas.scholarship_title }}</strong>
+            {{ content.scholarship_description|default:"Pense à apporter une preuve de ton statut pour valider ta réduction."|safe|editable_textarea:editable_textareas.scholarship_description }}
         </p>
 
     </div>
@@ -99,7 +97,7 @@
     {% include "membership/cards/quote.html" %}
 
     <!-- CTA Section -->
-    {% with title="Des questions sur la cotisation ?" description="Nous sommes là pour t'aider à comprendre les avantages de ta cotisation. N'hésite pas à nous contacter !" %}
+    {% with title=content.cta_title|default:"Des questions sur la cotisation ?"|safe|editable_textarea:editable_textareas.cta_title description=content.cta_description|default:"Nous sommes là pour t'aider à comprendre les avantages de ta cotisation. N'hésite pas à nous contacter !"|safe|editable_textarea:editable_textareas.cta_description %}
     {% include "partials/cta.html" %}
     {% endwith %}
 

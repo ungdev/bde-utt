@@ -7,8 +7,8 @@
 <div class="container py-5">
 
     <!-- Hero Section -->
-    {% with title="Campus" %}
-    {% with subtitle="Lorem ipsum dolor sit amet consectetur adipisicing elit. Numquam nam, quo facere tempore" %}
+    {% with title=content.hero_title|default:"Campus"|editable_textarea:editable_textareas.hero_title %}
+    {% with subtitle=content.hero_subtitle|editable_textarea:editable_textareas.hero_subtitle %}
     {% include "partials/hero.html" %}
     {% endwith %}{% endwith %}
 

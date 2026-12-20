@@ -3,6 +3,7 @@ from __future__ import annotations
 from django.db import models
 from django.contrib.auth.models import User
 from django.utils.safestring import mark_safe
+from core.sanitization import sanitize_rich_text
 from utils.models import picture_upload_to
 from typing import Literal, TypedDict, cast
 
@@ -26,6 +27,8 @@ class TeamTemplate(TypedDict):
 class UserTeamTemplate(TypedDict):
     first_name: str
     last_name: str
+    user_id: int
+    avatar_initials: str
     role: RoleCode
     role_display: str
     role_suffix: str
@@ -104,9 +107,13 @@ class UserTeam(models.Model):
     def to_template(self) -> UserTeamTemplate:
         user = cast(User, self.user)
         profile = get_userProfile_from_userTeam(self)
+        first_name = user.first_name
+        last_name = user.last_name
         return {
-            "first_name": user.first_name,
-            "last_name": user.last_name,
+            "first_name": first_name,
+            "last_name": last_name,
+            "user_id": user.pk,
+            "avatar_initials": f"{first_name[:1]}{last_name[:1]}".upper() or "?",
             "role": self.role,
             "role_display": self.role_display,
             "role_suffix": self.role_suffix(profile),
@@ -124,14 +131,11 @@ class UserTeam(models.Model):
 
 def get_userProfile_from_userTeam(member: UserTeam) -> UserProfile | None:
     try:
-        user = getattr(member, "user", None)
-        if user is None:
-            return None
-        user_profile = UserProfile.objects.get(user__id=user.id)
-
-        user_profile.description = mark_safe(
-            user_profile.description.replace("\n", "<br>")
-        )
-        return user_profile
+        profile = member.user.userprofile
     except UserProfile.DoesNotExist:
         return None
+
+    profile.description = mark_safe(
+        sanitize_rich_text(profile.description.replace("\n", "<br>"))
+    )
+    return profile

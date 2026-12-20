@@ -4,12 +4,12 @@
 {% block card_body_classes %}d-flex flex-column p-4{% endblock %}
 
 {% block card_title %}
-<h5 class="card-title fw-bold mb-3">Venez nous rencontrer !</h5>
+<h5 class="card-title fw-bold mb-3">{{ content.visit_title|default:"Venez nous rencontrer !"|safe|editable_textarea:editable_textareas.visit_title }}</h5>
 {% endblock %}
 
 {% block card_body %}
 <p class="text-muted mb-3">
-    <strong>Au Rideau</strong>, dans le grand Hall du bâtiment N
+    {{ content.visit_location|default:"<strong>Au Rideau</strong>, dans le grand Hall du bâtiment N"|safe|editable_textarea:editable_textareas.visit_location }}
 </p>
 <div class="rounded overflow-hidden shadow-sm mb-3" style="height: 300px;">
     <iframe class="w-100 h-100"
@@ -19,18 +19,16 @@
 </div>
 <div>
     <h6 class="fw-bold text-muted text-uppercase small mb-2">
-        Adresse Postale
+        {{ content.visit_postal_address_label|default:"Adresse Postale"|safe|editable_textarea:editable_textareas.visit_postal_address_label }}
     </h6>
     <p class="text-muted small">
-        12 Rue Marie Curie<br>
-        10000 Troyes, France<br>
-        <em>À l'attention du BDE UTT</em>
+        {{ content.visit_postal_address|default:"12 Rue Marie Curie<br>10000 Troyes, France<br><em>À l'attention du BDE UTT</em>"|safe|editable_textarea:editable_textareas.visit_postal_address }}
     </p>
 </div>
 {% endblock %}
 
 {% block card_footer %}
 <a href="https://maps.google.com/?q=BDE+UTT" class="btn btn-outline-info" target="_blank">
-    Ouvrir dans Google Maps
+    {{ content.visit_map_button|default:"Ouvrir dans Google Maps"|safe|editable_textarea:editable_textareas.visit_map_button }}
 </a>
 {% endblock %}

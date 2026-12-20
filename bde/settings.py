@@ -2,17 +2,31 @@ from pathlib import Path
 import os
 
 from bde.env import EnvConfig
+from django.core.exceptions import ImproperlyConfigured
 
 env = EnvConfig()
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 SECRET_KEY = env.SECRET_KEY
-DEBUG = env.DEBUG
+DEBUG = env.DEBUG and env.DEV_MODE
 ALLOWED_HOSTS = env.ALLOWED_HOSTS
+if not DEBUG and (not ALLOWED_HOSTS or "*" in ALLOWED_HOSTS):
+    raise ImproperlyConfigured(
+        "Set ALLOWED_HOSTS to explicit hostnames when DEBUG is disabled."
+    )
 
 SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
-SESSION_COOKIE_SECURE = env.SESSION_COOKIE_SECURE
-CSRF_COOKIE_SECURE = env.CSRF_COOKIE_SECURE
+SESSION_COOKIE_SECURE = not DEBUG or env.SESSION_COOKIE_SECURE
+CSRF_COOKIE_SECURE = not DEBUG or env.CSRF_COOKIE_SECURE
+SECURE_SSL_REDIRECT = not DEBUG
+SECURE_HSTS_SECONDS = (
+    0 if DEBUG else int(env.get("SECURE_HSTS_SECONDS", "31536000") or "31536000")
+)
+SECURE_HSTS_INCLUDE_SUBDOMAINS = False
+SECURE_HSTS_PRELOAD = False
+SECURE_CONTENT_TYPE_NOSNIFF = True
+SECURE_REFERRER_POLICY = "strict-origin-when-cross-origin"
+X_FRAME_OPTIONS = "DENY"
 
 DEFAULT_SEO_TITLE = "BDE UTT"
 DEFAULT_SEO_DESCRIPTION = "Le site du Bureau des Etudiants de l'UTT : evenements, services, partenariats et vie associative."
@@ -30,8 +44,8 @@ INSTALLED_APPS = [
     "django.contrib.staticfiles",
     "django.contrib.sitemaps",
     "mozilla_django_oidc",
-    "core",
-    "members",
+    "core.apps.CoreConfig",
+    "members.apps.MembresConfig",
     "showcase",
 ]
 
@@ -43,6 +57,7 @@ MIDDLEWARE = [
     "django.middleware.common.CommonMiddleware",
     "django.middleware.csrf.CsrfViewMiddleware",
     "django.contrib.auth.middleware.AuthenticationMiddleware",
+    "core.middleware.EditorAuditActorMiddleware",
     "django.contrib.messages.middleware.MessageMiddleware",
     "django.middleware.clickjacking.XFrameOptionsMiddleware",
 ]
@@ -57,6 +72,7 @@ LOGIN_REDIRECT_URL = f"/{env.ADMIN_URL}"
 LOGOUT_REDIRECT_URL = "/"
 
 OIDC_OP_AUTHORIZATION_ENDPOINT = env.OIDC_OP_AUTHORIZATION_ENDPOINT
+OIDC_OP_DISCOVERY_ENDPOINT = env.OIDC_OP_DISCOVERY_ENDPOINT
 OIDC_OP_TOKEN_ENDPOINT = env.OIDC_OP_TOKEN_ENDPOINT
 OIDC_OP_USER_ENDPOINT = env.OIDC_OP_USER_ENDPOINT
 OIDC_OP_JWKS_ENDPOINT = env.OIDC_OP_JWKS_ENDPOINT
@@ -64,14 +80,12 @@ OIDC_RP_CLIENT_ID = env.OIDC_RP_CLIENT_ID
 OIDC_RP_CLIENT_SECRET = env.OIDC_RP_CLIENT_SECRET
 OIDC_RP_SIGN_ALGO = env.OIDC_RP_SIGN_ALGO
 OIDC_RP_SCOPES = env.OIDC_RP_SCOPES
+OIDC_AUTHENTICATE_CLASS = "auth.oidc_views.DiscoveryOIDCAuthenticationRequestView"
 OIDC_SUPERUSER_GROUP = env.OIDC_SUPERUSER_GROUP
 OIDC_EDITOR_GROUP = env.OIDC_EDITOR_GROUP
 OIDC_EDITOR_DJANGO_GROUP = env.OIDC_EDITOR_DJANGO_GROUP
 
 ROOT_URLCONF = "bde.urls"
-
-SESSION_COOKIE_SECURE = env.SESSION_COOKIE_SECURE
-CSRF_COOKIE_SECURE = env.CSRF_COOKIE_SECURE
 
 TEMPLATES = [
     {
@@ -82,6 +96,7 @@ TEMPLATES = [
         ],
         "APP_DIRS": True,
         "OPTIONS": {
+            "builtins": ["core.templatetags.inline_editing"],
             "context_processors": [
                 "django.template.context_processors.request",
                 "django.contrib.auth.context_processors.auth",

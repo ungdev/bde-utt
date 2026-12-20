@@ -7,8 +7,8 @@
 <div class="container py-5">
 
     <!-- Hero Section -->
-    {% with title="SDF - Soirée des Finaux" %}
-    {% with subtitle="Lorem ipsum dolor sit amet consectetur adipisicing elit. Numquam nam, quo facere tempore" %}
+    {% with title=content.hero_title|default:"SDF - Soirée des Finaux"|editable_textarea:editable_textareas.hero_title %}
+    {% with subtitle=content.hero_subtitle|default:"Les SDF sont des soirées de fin de semestre où les UTTiens se retrouvent après les finaux pour décompresser, faire la fête ensemble et profiter d’animations fun avant de se quitter."|editable_textarea:editable_textareas.hero_subtitle %}
     {% include "partials/hero.html" %}
     {% endwith %}{% endwith %}
 
@@ -18,16 +18,11 @@
     {% endif %}
 
     <p class="text-justify mb-5">
-        Les SDF - Soirées Des Finaux, ce sont les soirées organisées pour les UTTiens à la toute fin du semestre, juste
-        après les examens. Que ce soit pour célébrer la fin des partiels ou pour se consoler après une période intense,
-        l'idée est simple : relâcher la pression et marquer le coup tous ensemble. C'est le moment de tourner la page du
-        semestre dans une ambiance détendue et festive.
+        {{ content.description|default:"Les SDF - Soirées Des Finaux, ce sont les soirées organisées pour les UTTiens à la toute fin du semestre, juste après les examens. Que ce soit pour célébrer la fin des partiels ou pour se consoler après une période intense, l'idée est simple : relâcher la pression et marquer le coup tous ensemble. C'est le moment de tourner la page du semestre dans une ambiance détendue et festive."|safe|editable_textarea:editable_textareas.description }}
     </p>
 
     <p class="text-justify mb-5">
-        On y passe un dernier grand moment avec ses potes avant de se séparer, autour d'un verre, de musique, de danse
-        et de chants. Et pour rendre la soirée encore plus mémorable, une activité originale est souvent proposée, comme
-        du bubble foot ou une bataille de polochons, histoire d'ajouter une touche fun et décalée à la fête.
+        {{ content.description_second|default:"On y passe un dernier grand moment avec ses potes avant de se séparer, autour d'un verre, de musique, de danse et de chants. Et pour rendre la soirée encore plus mémorable, une activité originale est souvent proposée, comme du bubble foot ou une bataille de polochons, histoire d'ajouter une touche fun et décalée à la fête."|safe|editable_textarea:editable_textareas.description_second }}
     </p>
 
     <!-- CTA Section -->

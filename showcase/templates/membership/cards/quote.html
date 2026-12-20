@@ -3,8 +3,7 @@
 {% block card_classes %}modern-card border-0 mb-5 shadow{% endblock %}
 
 {% block card_body %}
-<p class="mb-3">En cotisant, tu ne fais pas juste “payer un accès” : tu contribues à créer l'ambiance,
-    les souvenirs et les projets qui rythment ton année.</p>
-<p class="fw-semibold mb-1">👉 Sans cotisation, pas d'événements.</p>
-<p class="fw-semibold mb-0">👉 Avec ta cotisation, toute la vie étudiante existe.</p>
+<p class="mb-3">{{ content.quote_intro|default:"En cotisant, tu ne fais pas juste “payer un accès” : tu contribues à créer l'ambiance, les souvenirs et les projets qui rythment ton année."|safe|editable_textarea:editable_textareas.quote_intro }}</p>
+<p class="fw-semibold mb-1">{{ content.quote_without_membership|default:"👉 Sans cotisation, pas d'événements."|safe|editable_textarea:editable_textareas.quote_without_membership }}</p>
+<p class="fw-semibold mb-0">{{ content.quote_with_membership|default:"👉 Avec ta cotisation, toute la vie étudiante existe."|safe|editable_textarea:editable_textareas.quote_with_membership }}</p>
 {% endblock %}

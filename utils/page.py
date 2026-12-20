@@ -3,6 +3,7 @@ from core.models import Page
 
 def _page_content(page: Page) -> dict[str, str]:
 	return {
+		"path": page.path,
 		"title": page.title,
 		"description": page.description,
 	}

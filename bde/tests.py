@@ -16,3 +16,19 @@ class SEOInfrastructureTests(SimpleTestCase):
         robots = get_robots_content()
 
         self.assertIn("Sitemap: /sitemap.xml", robots)
+
+
+class LogoutRedirectTests(SimpleTestCase):
+    def test_external_next_url_falls_back_to_home(self):
+        response = self.client.get("/logout?next=https://attacker.example")
+
+        self.assertRedirects(response, "/", fetch_redirect_response=False)
+
+    def test_local_next_url_is_allowed(self):
+        response = self.client.get("/logout?next=/contacts/")
+
+        self.assertRedirects(
+            response,
+            "/contacts/",
+            fetch_redirect_response=False,
+        )

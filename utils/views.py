@@ -3,9 +3,23 @@ from datetime import datetime
 import json
 from typing import Any
 from django.http import HttpRequest
+from django.urls import reverse
+from django.utils.html import format_html
 from bde.settings import DEFAULT_SEO_TITLE, DEFAULT_SEO_DESCRIPTION, DEFAULT_SEO_IMAGE
+from core.initial_textareas import PAGE_TEXTAREA_KEYS
 from .page import get_page_infos, get_pages_infos
 from .textareas import get_textareas
+
+
+def _editable_database_text(value: str, kind: str, page_path: str, key: str):
+    return format_html(
+        '<span class="db-editable-text" data-db-kind="{}" '
+        'data-db-path="{}" data-db-key="{}">{}</span>',
+        kind,
+        page_path,
+        key,
+        value,
+    )
 
 
 def _absolute_url(request: HttpRequest | None, path: str) -> str:
@@ -51,6 +65,68 @@ def common_data(
     page_seo = get_page_infos(page_path)
     page_seo.update(seo or {})
     page_textareas = get_textareas(page_path) if request else {}
+    user = getattr(request, "user", None)
+    is_editor = bool(
+        user
+        and user.is_authenticated
+        and user.is_active
+        and user.is_staff
+        and page_path in PAGE_TEXTAREA_KEYS
+    )
+    can_edit_textareas = bool(
+        is_editor and user.has_perm("core.change_textarea")
+    )
+    can_edit_page_fields = bool(is_editor and user.has_perm("core.change_page"))
+    can_edit_content = can_edit_textareas or can_edit_page_fields
+    page = page_seo.get("page")
+    if (
+        can_edit_page_fields
+        and page_path in PAGE_TEXTAREA_KEYS
+        and isinstance(page, dict)
+    ):
+        page["title"] = _editable_database_text(
+            page["title"], "page", page_path, "title"
+        )
+        page["description"] = _editable_database_text(
+            page["description"], "page", page_path, "description"
+        )
+
+    pages = get_pages_infos()
+    if can_edit_page_fields:
+        for page_content in pages.values():
+            path = page_content["path"]
+            if path not in PAGE_TEXTAREA_KEYS:
+                continue
+            page_content["title"] = _editable_database_text(
+                page_content["title"], "page", path, "title"
+            )
+            page_content["description"] = _editable_database_text(
+                page_content["description"], "page", path, "description"
+            )
+
+    editable_textareas = {
+        key: {"path": page_path, "key": key, "enabled": can_edit_textareas}
+        for key in PAGE_TEXTAREA_KEYS.get(page_path, ())
+    }
+    admin_app_label = {
+        "contacts": "showcase",
+        "partners": "showcase",
+        "members": "members",
+        "members/board": "members",
+    }.get(page_path)
+    admin_edit_url = None
+    if (
+        admin_app_label
+        and user
+        and user.is_authenticated
+        and user.is_active
+        and user.is_staff
+        and user.has_module_perms(admin_app_label)
+    ):
+        admin_edit_url = reverse(
+            "admin:app_list",
+            kwargs={"app_label": admin_app_label},
+        )
 
     partners_qs = Partner.objects.filter(enable=True).order_by("order")
     partners_list = [
@@ -69,5 +145,10 @@ def common_data(
         "current_year": datetime.now().year,
         **build_page_data(request, page_seo),
         "content": page_textareas,
-        "pages": get_pages_infos(),
+        "pages": pages,
+        "page_path": page_path,
+        "can_edit_textareas": can_edit_textareas,
+        "can_edit_content": can_edit_content,
+        "editable_textareas": editable_textareas,
+        "admin_edit_url": admin_edit_url,
     }

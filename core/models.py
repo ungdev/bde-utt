@@ -1,5 +1,8 @@
+from django.conf import settings
 from django.db import models
 from django.forms import Textarea
+
+from core.sanitization import sanitize_rich_text
 
 
 class Setting(models.Model):
@@ -30,7 +33,7 @@ class Page(models.Model):
         return f"{self.path}"
 
 class TextArea(models.Model):
-    objects: models.Manager["Textarea"] = models.Manager()
+    objects: models.Manager["TextArea"] = models.Manager()
     formfield_for_dbfield = Textarea
 
     key = models.CharField(max_length=200)
@@ -48,3 +51,39 @@ class TextArea(models.Model):
 
     def __str__(self):
         return f"{self.page} - {self.key}"
+
+    def save(self, *args, **kwargs):
+        self.content = sanitize_rich_text(self.content)
+        super().save(*args, **kwargs)
+
+
+class TextEditLog(models.Model):
+    class Operation(models.TextChoices):
+        CREATED = "created", "Création"
+        UPDATED = "updated", "Modification"
+        DELETED = "deleted", "Suppression"
+
+    changed_by = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name="text_edit_logs",
+    )
+    created_at = models.DateTimeField(auto_now_add=True, db_index=True)
+    operation = models.CharField(max_length=10, choices=Operation.choices)
+    target_model = models.CharField(max_length=100)
+    target_id = models.CharField(max_length=100)
+    target_label = models.CharField(max_length=255)
+    field_name = models.CharField(max_length=100)
+    old_value = models.TextField(blank=True)
+    new_value = models.TextField(blank=True)
+
+    class Meta:
+        ordering = ("-created_at", "-pk")
+        verbose_name = "journal de modification de texte"
+        verbose_name_plural = "journaux de modifications de texte"
+
+    def __str__(self):
+        actor = self.changed_by or "Utilisateur supprimé"
+        return f"{self.created_at:%Y-%m-%d %H:%M} — {actor} — {self.target_label}"

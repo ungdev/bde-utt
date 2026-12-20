@@ -7,8 +7,8 @@
 <div class="container py-5">
 
     <!-- Hero Section -->
-    {% with title="Nous Contacter" %}
-    {% with subtitle="Une question ? Besoin de nous rencontrer ? Nous sommes là pour vous !" %}
+    {% with title=content.hero_title|default:"Nous Contacter"|editable_textarea:editable_textareas.hero_title %}
+    {% with subtitle=content.hero_subtitle|default:"Une question ? Besoin de nous rencontrer ? Nous sommes là pour vous !"|editable_textarea:editable_textareas.hero_subtitle %}
     {% include "partials/hero.html" %}
     {% endwith %}{% endwith %}
 
@@ -19,7 +19,7 @@
 
     <!-- Main Contact Section -->
     <div class="mb-5">
-        {% include "partials/title.html" with title="Nos coordonnées" %}
+        {% include "partials/title.html" with title=content.contact_details_title|default:"Nos coordonnées"|editable_textarea:editable_textareas.contact_details_title %}
 
         <div class="row g-4">
             <!-- Visit Us Card -->

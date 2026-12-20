@@ -7,8 +7,8 @@
 <div class="container py-5">
 
     <!-- Hero Section -->
-    {% with title="Communication" %}
-    {% with subtitle="Lorem ipsum dolor sit amet consectetur adipisicing elit. Numquam nam, quo facere tempore" %}
+    {% with title=content.hero_title|default:"Communication"|editable_textarea:editable_textareas.hero_title %}
+    {% with subtitle=content.hero_subtitle|default:"La communication du BDE informe les étudiants sur ses actions, valorise les initiatives étudiantes et relaie les événements et activités via différents supports."|editable_textarea:editable_textareas.hero_subtitle %}
     {% include "partials/hero.html" %}
     {% endwith %}{% endwith %}
 
@@ -16,6 +16,10 @@
     {% if under_construction %}
     {% include "partials/cards/construction.html" %}
     {% endif %}
+
+    <p class="text-justify mb-5">
+        {{ content.description|safe|editable_textarea:editable_textareas.description }}
+    </p>
 
     <!-- CTA Section -->
     {% include "partials/cta.html" %}

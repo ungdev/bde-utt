@@ -7,8 +7,8 @@
 <div class="container py-5">
 
     <!-- Hero Section -->
-    {% with title="Trésorerie" %}
-    {% with subtitle="Lorem ipsum dolor sit amet consectetur adipisicing elit. Numquam nam, quo facere tempore" %}
+    {% with title=content.hero_title|default:"Trésorerie"|editable_textarea:editable_textareas.hero_title %}
+    {% with subtitle=content.hero_subtitle|default:"La trésorerie du BDE gère les finances, accompagne les démarches administratives des clubs et veille à la bonne santé financière de l’association."|editable_textarea:editable_textareas.hero_subtitle %}
     {% include "partials/hero.html" %}
     {% endwith %}{% endwith %}
 
@@ -17,9 +17,13 @@
     {% include "partials/cards/construction.html" %}
     {% endif %}
 
+    <p class="text-justify mb-5">
+        {{ content.description|safe|editable_textarea:editable_textareas.description }}
+    </p>
+
     <!-- Tickets Section -->
-    {% with title="Plateforme de contact Trésorerie" %}
-    {% with subject="relatives à la trésorerie" %}
+    {% with title=content.ticket_title|default:"Plateforme de contact Trésorerie"|editable_textarea:editable_textareas.ticket_title %}
+    {% with subject=content.ticket_subject|default:"relatives à la trésorerie"|editable_textarea:editable_textareas.ticket_subject %}
     {% include "partials/cards/tickets.html" %}
     {% endwith %}{% endwith %}
 </div>

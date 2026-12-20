@@ -4,13 +4,16 @@
 {% block card_body_classes %}d-flex flex-column p-4{% endblock %}
 
 {% block card_title %}
-<h5 class="card-title fw-bold mb-4">Téléphone & Emails</h5>
+
+{% include "partials/admin_edit_button.html" with label="Éditer les contacts" %}
+
+<h5 class="card-title fw-bold mb-4">{{ content.channels_title|default:"Téléphone & Emails"|safe|editable_textarea:editable_textareas.channels_title }}</h5>
 {% endblock %}
 
 {% block card_body %}
 <div class="mb-4">
     <h6 class="fw-bold text-muted text-uppercase small mb-2">
-        Téléphones
+        {{ content.channels_phones_label|default:"Téléphones"|safe|editable_textarea:editable_textareas.channels_phones_label }}
     </h6>
     <div class="d-flex flex-column gap-2">
         {% for phone in bde_phones %}
@@ -28,7 +31,7 @@
 
 <div class="mb-4">
     <h6 class="fw-bold text-muted text-uppercase small mb-3">
-        Emails
+        {{ content.channels_emails_label|default:"Emails"|safe|editable_textarea:editable_textareas.channels_emails_label }}
     </h6>
     <div class="d-flex flex-column gap-2">
         {% for email in bde_emails %}

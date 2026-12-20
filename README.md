@@ -40,7 +40,7 @@ Copier l'exemple :
 cp .env.example .env
 ```
 
-Variables principales :
+Variables principales (configuration locale) :
 
 ```dotenv
 DEBUG=True
@@ -61,15 +61,16 @@ DB_HOST=127.0.0.1
 DB_PORT=3306
 
 # OIDC (optionnel en local selon votre besoin)
-OIDC_OP_AUTHORIZATION_ENDPOINT=
-OIDC_OP_TOKEN_ENDPOINT=
-OIDC_OP_USER_ENDPOINT=
-OIDC_OP_JWKS_ENDPOINT=
+OIDC_OP_DISCOVERY_ENDPOINT=https://idp.example/.well-known/openid-configuration
 OIDC_RP_CLIENT_ID=
 OIDC_RP_CLIENT_SECRET=
 OIDC_RP_SIGN_ALGO=RS256
 OIDC_RP_SCOPES=openid email profile
 ```
+
+`OIDC_OP_DISCOVERY_ENDPOINT` est l’unique URL du fournisseur à configurer : l’URL complète du document `/.well-known/openid-configuration`. Le site en extrait les URLs d’autorisation, de jeton, de profil utilisateur et de clés JWKS. L’identifiant et le secret du client restent requis; les scopes par défaut sont `openid email profile` et l’algorithme par défaut est `RS256`.
+
+En production, définir `DEBUG=False`, `DEV_MODE=False`, `ALLOWED_HOSTS` avec les seuls noms d’hôtes du site et `CSRF_TRUSTED_ORIGINS` avec leurs origines HTTPS. La configuration refuse les hôtes vides ou `*` et impose les cookies sécurisés, la redirection HTTPS et HSTS. Le proxy TLS doit transmettre `X-Forwarded-Proto: https`. HSTS n’inclut pas les sous-domaines et n’active pas le preload tant que la couverture HTTPS de tous les sous-domaines n’est pas confirmée.
 
 ## Configuration en DB
 
@@ -105,6 +106,14 @@ python -m bde.generate_robots
 python manage.py createsuperuser
 python manage.py runserver
 ```
+
+À l’exécution de `migrate`, les pages et zones de texte Showcase manquantes sont créées automatiquement. Les zones vides sont préremplies avec le texte par défaut des templates, sans écraser les contenus déjà personnalisés. Le démarrage Docker applique le même comportement puisqu’il exécute aussi `migrate`.
+
+Dans l’administration, les zones de texte sont modifiables depuis la fiche de leur page. Les membres et leurs profils se gèrent depuis les fiches utilisateur ou équipe, tandis que les listes de contacts et de partenaires proposent des modifications rapides.
+
+Le groupe Django configuré par `OIDC_EDITOR_DJANGO_GROUP` reçoit les permissions d’édition des textes (`core.change_textarea` et `core.change_page`) lors des connexions OIDC des éditeurs.
+
+Les modifications de contenu conservent une trace avant/après, visible dans l’administration sous « Journaux de modifications de texte ». Les éditeurs peuvent consulter ces journaux, mais ni les créer, ni les modifier, ni les supprimer.
 
 Application disponible sur `http://127.0.0.1:8000`.
 

@@ -17,7 +17,7 @@
 
     <!-- Focus Service Section -->
     <div class="row mb-5">
-        <h3 class="fw-bold text-center mb-3">Focus sur des services</h3>
+        <h3 class="fw-bold text-center mb-3">{{ content.services_focus_title|default:"Focus sur des services"|safe|editable_textarea:editable_textareas.services_focus_title }}</h3>
         <div class="col-lg-4 mx-auto">
             {% include "services/foyer/preview.html" %}
         </div>
@@ -29,7 +29,7 @@
         </div>
 
         <div class="col-12 text-end mt-4">
-            <a href="/services/" class="btn btn-outline-primary btn-sm">Voir plus de services</a>
+            <a href="/services/" class="btn btn-outline-primary btn-sm">{{ content.services_more_button|default:"Voir plus de services"|safe|editable_textarea:editable_textareas.services_more_button }}</a>
         </div>
     </div>
 

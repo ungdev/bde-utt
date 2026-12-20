@@ -18,11 +18,11 @@
     {% endif %}
 
     <p class="text-justify mb-5">
-        {{ content.p1|safe }}
+        {{ content.p1|default:"L’Intégration, c’est deux semaines de rencontres, d’activités et de fête, portées par plus de 130 organisateurs, pour accueillir les nouveaux et leur faire vivre leurs premiers grands souvenirs étudiants."|safe|editable_textarea:editable_textareas.p1 }}
     </p>
 
     <p class="text-justify mb-5">
-        {{ content.p2|safe }}
+        {{ content.p2|default:"En 2025, l’Intégration s’est déroulée sur deux semaines, avec pour point d’orgue le Weekend d’Intégration. Son objectif principal était d’accueillir les nouveaux étudiants et de leur permettre de découvrir pleinement la vie associative et le BDE. Durant ces deux semaines, ils ont pu participer à des activités variées, à la fois ludiques et collaboratives, pour créer des liens dès le départ.<br><br>Pour que tout se passe au mieux, plus de 130 organisateurs étaient mobilisés dans différentes commissions. Chaque équipe avait un rôle précis : animer les activités, gérer la communication, créer l’identité visuelle, assurer la sécurité ou encore organiser des défis et moments de cohésion. Cette organisation permettait à chacun de s’impliquer et de profiter de l’intégration dans les meilleures conditions.<br><br>L’événement a été pensé pour mêler convivialité, challenge et découverte. Les nouveaux ont pu rencontrer d’autres étudiants, se dépasser lors de défis, profiter d’activités détente et participer à des moments festifs inoubliables. L’implication de tous les organisateurs et la cohésion des équipes ont fait de l’intégration une expérience unique, mémorable et pleine d’énergie pour chacun."|safe|editable_textarea:editable_textareas.p2 }}
     </p>
 
     <!-- CTA Section -->
