@@ -3,9 +3,9 @@ name: CI
 
 on:
   push:
-    branches: [master, dev, test/new-github-runners]
+    branches: [master, dev]
   pull_request:
-    branches: [master, dev, test/new-github-runners]
+    branches: [master, dev]
   workflow_dispatch:
 
 jobs:
@@ -35,10 +35,10 @@ jobs:
       mariadb:
         image: mariadb:11
         env:
-          MARIADB_DATABASE: test_db
-          MARIADB_USER: testuser
+          MARIADB_DATABASE: "db"
+          MARIADB_USER: "testuser"
           MARIADB_PASSWORD: testpass
-          MYSQL_RANDOM_ROOT_PASSWORD: "yes"
+          MARIADB_ROOT_PASSWORD: testrootpass
         ports:
           - 3306:3306
         options: >-
@@ -46,15 +46,6 @@ jobs:
           --health-interval=10s
           --health-timeout=5s
           --health-retries=10
-
-    env:
-      DJANGO_DB_NAME: test_db
-      DJANGO_DB_USER: testuser
-      DJANGO_DB_PASSWORD: testpass
-      DJANGO_DB_HOST: 127.0.0.1
-      DJANGO_DB_PORT: 3306
-      SECRET_KEY: test-secret-key
-
     steps:
       - uses: actions/checkout@v4
 
@@ -68,7 +59,7 @@ jobs:
       - name: Install MySQL system dependencies
         run: |
           sudo apt-get update
-          sudo apt-get install -y pkg-config default-libmysqlclient-dev build-essential
+          sudo apt-get install -y pkg-config default-libmysqlclient-dev build-essential mariadb-client
 
       - name: Install dependencies
         run: uv sync --locked --all-groups
