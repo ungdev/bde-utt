@@ -1,6 +1,7 @@
 from django.test import TestCase
 
-from showcase.models import Partner
+from core.models import Setting
+from showcase.models import BDEEmail, BDEPhone, Partner, UsefulContact
 
 
 class PartnerModelTest(TestCase):
@@ -183,3 +184,63 @@ class ShowcaseViewsTest(TestCase):
                     response.context["seo_description"],
                     expected_description,
                 )
+
+    def test_contacts_view_displays_email_and_phone(self):
+        BDEEmail.objects.create(name="President", email="president@example.com")
+        BDEPhone.objects.create(name="Bureau", phone_number="0123456789")
+
+        response = self.client.get("/contacts/")
+
+        self.assertEqual(response.status_code, 200)
+        self.assertTemplateUsed(response, "contacts/main.html")
+        self.assertContains(response, "president@example.com")
+        self.assertContains(response, "0123456789")
+
+    def test_clubs_view_displays_useful_contacts(self):
+        UsefulContact.objects.create(
+            name="Sport",
+            email="sport@example.com",
+        )
+
+        response = self.client.get("/services/clubs/")
+
+        self.assertEqual(response.status_code, 200)
+        self.assertTemplateUsed(response, "services/clubs/main.html")
+        self.assertContains(response, "sport@example.com")
+
+    def test_events_calendar_settings(self):
+        Setting.objects.create(key="google_calendar_src", value="calendar-src")
+        Setting.objects.create(key="google_calendar_mode", value="MONTH")
+
+        response = self.client.get("/events/")
+
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.context["google_calendar_src"], "calendar-src")
+        self.assertEqual(response.context["google_calendar_mode"], "MONTH")
+
+    def test_events_calendar_defaults_when_settings_are_missing(self):
+        response = self.client.get("/events/")
+
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.context["google_calendar_src"], "")
+        self.assertEqual(response.context["google_calendar_mode"], "WEEK")
+
+
+class ShowcaseContactModelTest(TestCase):
+    def test_contact_model_string_representations(self):
+        email = BDEEmail.objects.create(
+            name="Tresorerie",
+            email="tresorerie@example.com",
+        )
+        phone = BDEPhone.objects.create(
+            name="Accueil",
+            phone_number="0987654321",
+        )
+        useful = UsefulContact.objects.create(
+            name="Communication",
+            email="communication@example.com",
+        )
+
+        self.assertEqual(str(email), "Tresorerie - tresorerie@example.com")
+        self.assertEqual(str(phone), "Accueil - 0987654321")
+        self.assertEqual(str(useful), "Communication")
