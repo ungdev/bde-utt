@@ -83,7 +83,7 @@ class MembersBoardViewsTest(TestCase):
         self.assertTrue(member["first_name"] == self.user.first_name)
         self.assertTrue(member["last_name"] == self.user.last_name)
 
-        self.assertIsInstance(member["other_teams"], QuerySet[UserTeam, UserTeam])
+        self.assertIsInstance(member["other_teams"], QuerySet)
 
 
 class MembersMembersViewTest(TestCase):
