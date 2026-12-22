@@ -40,7 +40,7 @@ class Team(models.Model):
         return {"name": self.name, "description": self.description}
 
     def __str__(self) -> str:
-        return cast(str, self.name)
+        return self.name
 
 
 class UserProfile(models.Model):
@@ -49,8 +49,10 @@ class UserProfile(models.Model):
 
     user = models.OneToOneField(User, on_delete=models.CASCADE)
 
-    picture: models.ImageField = models.ImageField(
-        upload_to=_members_picture_upload_to, blank=True, null=True
+    picture = models.ImageField(
+        upload_to=_members_picture_upload_to,
+        blank=True,
+        null=True,
     )
 
     description: models.TextField = models.TextField(blank=True)
@@ -94,7 +96,10 @@ class UserTeam(models.Model):
 
     @property
     def role_display(self) -> str:
-        return dict(self.ROLES).get(self.role, "Unknown")
+        return next(
+            (label for role, label in self.ROLES if role == self.role),
+            "Unknown",
+        )
 
     def role_suffix(self, profile: UserProfile | None) -> str:
         if profile and profile.feminine_role and self.role in self.FEMINIZABLE_ROLES:
@@ -102,20 +107,20 @@ class UserTeam(models.Model):
         return ""
 
     def to_template(self) -> UserTeamTemplate:
-        user = cast(User, self.user)
+        user = self.user
         profile = get_userProfile_from_userTeam(self)
         return {
             "first_name": user.first_name,
             "last_name": user.last_name,
-            "role": self.role,
+            "role": cast(RoleCode, self.role),
             "role_display": self.role_display,
             "role_suffix": self.role_suffix(profile),
             "profile": profile,
         }
 
     def __str__(self) -> str:
-        user = cast(User, self.user)
-        team = cast(Team, self.team)
+        user = self.user
+        team = self.team
         first_name = user.first_name
         last_name = user.last_name
         team_name = team.name

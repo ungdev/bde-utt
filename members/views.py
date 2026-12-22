@@ -20,7 +20,7 @@ def board(request):
         members_qs,
         key=lambda m: (
             role_order.index(m.role) if m.role in role_order else len(role_order),
-            cast(User, m.user).last_name,
+            m.user.last_name,
         ),
     )
 
@@ -45,7 +45,7 @@ def board(request):
                 {
                     **member.to_template(),
                     "other_teams": other_teams.filter(
-                        user__id=cast(User, member.user).pk
+                        user__id=member.user.id
                     ),
                 }
                 for member in members
@@ -71,7 +71,7 @@ def members(request):
                     [
                         ut.to_template()
                         for ut in users_team
-                        if cast(Team, ut.team).pk == team.pk
+                        if ut.team.pk == team.pk
                     ],
                     key=lambda m: (
                         role_order.index(m["role"]),
