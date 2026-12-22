@@ -9,6 +9,40 @@
         <h3>Trésorerie</h3>
     </div>
 
+    <section id="remboursement" class="container py-4" style="scroll-margin-top: 5rem;">
+        {% include "partials/title.html" with title="Demande de remboursement" %}
+
+        <p class="text-center mb-4">
+            Vous avez avancé des frais pour le BDE, un club ou un projet ? Complétez une note de frais pour être remboursé.
+        </p>
+
+        <div class="row g-4">
+            <div class="col-md-4">
+                {% include "partials/cards/step.html" with step="1" title="Télécharger la note de frais" cta_label="Télécharger le PDF" cta_url="/static/docs/note-de-frais-bde-utt.pdf" cta_target="_blank" %}
+            </div>
+            <div class="col-md-4">
+                {% include "partials/cards/step.html" with step="2" title="Compléter et signer" description="Remplir le formulaire, le signer et rassembler les justificatifs" %}
+            </div>
+            <div class="col-md-4">
+                {% include "partials/cards/step.html" with step="3" title="Envoyer la demande" description="Créer un ticket Trésorerie avec la note de frais et les justificatifs en pièces jointes" %}
+            </div>
+        </div>
+
+        <div class="alert alert-info border-0 mt-4 mb-0">
+            <h6 class="fw-bold mb-2">Justificatifs obligatoires</h6>
+            <ul class="mb-0">
+                <li>
+                    <strong>Achats :</strong> une facture au nom du BDE UTT avec le détail de la TVA. Les reçus de carte
+                    bancaire et les tickets de caisse sans mention de la TVA ne sont pas acceptés.
+                </li>
+                <li>
+                    <strong>Frais kilométriques :</strong> un justificatif de déplacement pour le jour concerné et, lors
+                    de la première demande, une copie de la carte grise du véhicule.
+                </li>
+            </ul>
+        </div>
+    </section>
+
     <div class="d-flex flex-column align-items-center row-gap-4 p-4 m-auto width-limited-lg">
         {% with title="Plateforme de contact Trésorerie" %}
         {% with subject="relatives à la trésorerie" %}
