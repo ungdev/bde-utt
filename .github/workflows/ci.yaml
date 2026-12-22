@@ -39,6 +39,10 @@ jobs:
           "
 
       - name: Run mypy
+        env:
+          DJANGO_SETTINGS_MODULE: bde.settings
+          DEBUG: "True"
+          ALLOWED_HOSTS: localhost,127.0.0.1
         run: uv run --no-sync mypy --show-traceback --config-file mypy.ini .
 
   test:
