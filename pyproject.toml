@@ -18,10 +18,9 @@ dependencies = [
 [dependency-groups]
 dev = [
     "django-browser-reload==1.21.0",
-    "django-stubs==6.1.3",
+    "django-stubs[compatible-mypy]==6.1.3",
     "django-stubs-ext==6.1.3",
     "isort==9.0.2",
-    "mypy==2.5.0",
     "pip-audit>=2.10.1",
     "pre-commit==4.7.0",
     "pylint==4.2.0",
