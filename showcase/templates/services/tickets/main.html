@@ -49,181 +49,149 @@
                 <div class="list-group-item p-3 mb-3 shadow rounded">
                     <div class="d-flex justify-content-between align-items-start">
                         <h5 class="mb-1">
-                            <<<<<<< Updated upstream {{ content.ticket_category_title_2|safe }} </h5>
+                            {{ content.ticket_category_title_2|safe|editable_textarea:editable_textareas.ticket_category_title_2 }}
+                        </h5>
                     </div>
                     <p class="mb-2">
-                        {{ content.ticket_category_description_2|safe }}
+                        {{ content.ticket_category_description_2|safe|editable_textarea:editable_textareas.ticket_category_description_2 }}
                     </p>
-                    <small class="text-muted">⏱ Délais : <b>{{ content.ticket_category_deadline_2|safe }}</b></small>
-                    =======
-                    {{ content.ticket_category_title_2|safe|editable_textarea:editable_textareas.ticket_category_title_2 }}
-                    </h5>
+                    <small class="text-muted">⏱ {{ content.ticket_deadline_label|default:"Délais :"|safe|editable_textarea:editable_textareas.ticket_deadline_label }} <b>{{ content.ticket_category_deadline_2|safe|editable_textarea:editable_textareas.ticket_category_deadline_2 }}</b></small>
                 </div>
-                <p class="mb-2">
-                    {{ content.ticket_category_description_2|safe|editable_textarea:editable_textareas.ticket_category_description_2 }}
-                </p>
-                <small class="text-muted">⏱ {{ content.ticket_deadline_label|default:"Délais :"|safe|editable_textarea:editable_textareas.ticket_deadline_label }} <b>{{ content.ticket_category_deadline_2|safe|editable_textarea:editable_textareas.ticket_category_deadline_2 }}</b></small>
-                >>>>>>> Stashed changes
-            </div>
 
-            <div class="list-group-item p-3 mb-3 shadow rounded">
-                <div class="d-flex justify-content-between align-items-start">
-                    <h5 class="mb-1">
-                        <<<<<<< Updated upstream {{ content.ticket_category_title_3|safe }} </h5>
+                <div class="list-group-item p-3 mb-3 shadow rounded">
+                    <div class="d-flex justify-content-between align-items-start">
+                        <h5 class="mb-1">
+                            {{ content.ticket_category_title_3|safe|editable_textarea:editable_textareas.ticket_category_title_3 }}
+                        </h5>
+                    </div>
+                    <p class="mb-2">
+                        {{ content.ticket_category_description_3|safe|editable_textarea:editable_textareas.ticket_category_description_3 }}
+                    </p>
+                    <small class="text-muted">⏱ {{ content.ticket_deadline_label|default:"Délais :"|safe|editable_textarea:editable_textareas.ticket_deadline_label }} <b>{{ content.ticket_category_deadline_3|safe|editable_textarea:editable_textareas.ticket_category_deadline_3 }}</b></small>
                 </div>
-                <p class="mb-2">
-                    {{ content.ticket_category_description_3|safe }}
-                </p>
-                <small class="text-muted">⏱ Délais : <b>{{ content.ticket_category_deadline_3|safe }}</b></small>
-                =======
-                {{ content.ticket_category_title_3|safe|editable_textarea:editable_textareas.ticket_category_title_3 }}
-                </h5>
+
+                <div class="list-group-item p-3 mb-3 shadow rounded">
+                    <div class="d-flex justify-content-between align-items-start">
+                        <h5 class="mb-1">
+                            {{ content.ticket_category_title_4|safe|editable_textarea:editable_textareas.ticket_category_title_4 }}
+                        </h5>
+                    </div>
+                    <p class="mb-2">
+                        {{ content.ticket_category_description_4|safe|editable_textarea:editable_textareas.ticket_category_description_4 }}
+                    </p>
+                    <small class="text-muted">⏱ {{ content.ticket_deadline_label|default:"Délais :"|safe|editable_textarea:editable_textareas.ticket_deadline_label }} <b>{{ content.ticket_category_deadline_4|safe|editable_textarea:editable_textareas.ticket_category_deadline_4 }}</b></small>
+                </div>
+
+                <div class="list-group-item p-3 mb-3 shadow rounded">
+                    <div class="d-flex justify-content-between align-items-start">
+                        <h5 class="mb-1">
+                            {{ content.ticket_category_title_5|safe|editable_textarea:editable_textareas.ticket_category_title_5 }}
+                        </h5>
+                    </div>
+                    <p class="mb-2">
+                        {{ content.ticket_category_description_5|safe|editable_textarea:editable_textareas.ticket_category_description_5 }}
+                    </p>
+                    <small class="text-muted">⏱ {{ content.ticket_deadline_label|default:"Délais :"|safe|editable_textarea:editable_textareas.ticket_deadline_label }} <b>{{ content.ticket_category_deadline_5|safe|editable_textarea:editable_textareas.ticket_category_deadline_5 }}</b></small>
+                </div>
+
             </div>
-            <p class="mb-2">
-                {{ content.ticket_category_description_3|safe|editable_textarea:editable_textareas.ticket_category_description_3 }}
-            </p>
-            <small class="text-muted">⏱ {{ content.ticket_deadline_label|default:"Délais :"|safe|editable_textarea:editable_textareas.ticket_deadline_label }} <b>{{ content.ticket_category_deadline_3|safe|editable_textarea:editable_textareas.ticket_category_deadline_3 }}</b></small>
-            >>>>>>> Stashed changes
         </div>
+    </div>
 
-        <div class="list-group-item p-3 mb-3 shadow rounded">
-            <div class="d-flex justify-content-between align-items-start">
-                <h5 class="mb-1">
-                    <<<<<<< Updated upstream {{ content.ticket_category_title_4|safe }} </h5>
+    <!-- Platform Opening Steps Section -->
+    <div class="py-5">
+        <h2 class="text-center mb-5 fw-bold">{{ content.account_access_title|default:"Comment accéder à son compte ?"|safe|editable_textarea:editable_textareas.account_access_title }}</h2>
+
+        <div class="row g-4">
+            <!-- Step 1 -->
+            <div class="col-md-6 col-lg-3">
+                {% include "partials/cards/step.html" with step="1" cta_label=content.account_step_1_button|default:"Accéder à la plateforme"|editable_textarea:editable_textareas.account_step_1_button cta_url="https://tickets.uttnetgroup.fr" cta_target="_blank" %}
             </div>
-            <p class="mb-2">
-                {{ content.ticket_category_description_4|safe }}
-            </p>
-            <small class="text-muted">⏱ Délais : <b>{{ content.ticket_category_deadline_4|safe }}</b></small>
-            =======
-            {{ content.ticket_category_title_4|safe|editable_textarea:editable_textareas.ticket_category_title_4 }}
-            </h5>
-        </div>
-        <p class="mb-2">
-            {{ content.ticket_category_description_4|safe|editable_textarea:editable_textareas.ticket_category_description_4 }}
-        </p>
-        <small class="text-muted">⏱ {{ content.ticket_deadline_label|default:"Délais :"|safe|editable_textarea:editable_textareas.ticket_deadline_label }} <b>{{ content.ticket_category_deadline_4|safe|editable_textarea:editable_textareas.ticket_category_deadline_4 }}</b></small>
-        >>>>>>> Stashed changes
-    </div>
 
-    <div class="list-group-item p-3 mb-3 shadow rounded">
-        <div class="d-flex justify-content-between align-items-start">
-            <h5 class="mb-1">
-                <<<<<<< Updated upstream {{ content.ticket_category_title_5|safe }} </h5>
-        </div>
-        <p class="mb-2">
-            {{ content.ticket_category_description_5|safe }}
-        </p>
-        <small class="text-muted">⏱ Délais : <b>{{ content.ticket_category_deadline_5|safe }}</b></small>
-        =======
-        {{ content.ticket_category_title_5|safe|editable_textarea:editable_textareas.ticket_category_title_5 }}
-        </h5>
-    </div>
-    <p class="mb-2">
-        {{ content.ticket_category_description_5|safe|editable_textarea:editable_textareas.ticket_category_description_5 }}
-    </p>
-    <small class="text-muted">⏱ {{ content.ticket_deadline_label|default:"Délais :"|safe|editable_textarea:editable_textareas.ticket_deadline_label }} <b>{{ content.ticket_category_deadline_5|safe|editable_textarea:editable_textareas.ticket_category_deadline_5 }}</b></small>
-    >>>>>>> Stashed changes
-</div>
+            <!-- Step 2 -->
+            <div class="col-md-6 col-lg-3">
+                {% include "partials/cards/step.html" with step="2" title=content.account_step_2_title|default:"Choix du mode de connexion"|editable_textarea:editable_textareas.account_step_2_title description=content.account_step_2_description|default:"Sélectionner l'option Connexion avec compte SIA"|editable_textarea:editable_textareas.account_step_2_description %}
+            </div>
 
-</div>
-</div>
-</div>
+            <!-- Step 3 -->
+            <div class="col-md-6 col-lg-3">
+                {% include "partials/cards/step.html" with step="3" title=content.account_step_3_title|default:"Connexion SIA"|editable_textarea:editable_textareas.account_step_3_title description=content.account_step_3_description|default:"Entrer vos identifiants SIA"|editable_textarea:editable_textareas.account_step_3_description %}
+            </div>
 
-<!-- Platform Opening Steps Section -->
-<div class="py-5">
-    <h2 class="text-center mb-5 fw-bold">{{ content.account_access_title|default:"Comment accéder à son compte ?"|safe|editable_textarea:editable_textareas.account_access_title }}</h2>
-
-    <div class="row g-4">
-        <!-- Step 1 -->
-        <div class="col-md-6 col-lg-3">
-            {% include "partials/cards/step.html" with step="1" cta_label=content.account_step_1_button|default:"Accéder à la plateforme"|editable_textarea:editable_textareas.account_step_1_button cta_url="https://tickets.uttnetgroup.fr" cta_target="_blank" %}
-        </div>
-
-        <!-- Step 2 -->
-        <div class="col-md-6 col-lg-3">
-            {% include "partials/cards/step.html" with step="2" title=content.account_step_2_title|default:"Choix du mode de connexion"|editable_textarea:editable_textareas.account_step_2_title description=content.account_step_2_description|default:"Sélectionner l'option Connexion avec compte SIA"|editable_textarea:editable_textareas.account_step_2_description %}
-        </div>
-
-        <!-- Step 3 -->
-        <div class="col-md-6 col-lg-3">
-            {% include "partials/cards/step.html" with step="3" title=content.account_step_3_title|default:"Connexion SIA"|editable_textarea:editable_textareas.account_step_3_title description=content.account_step_3_description|default:"Entrer vos identifiants SIA"|editable_textarea:editable_textareas.account_step_3_description %}
-        </div>
-
-        <!-- Step 4 -->
-        <div class="col-md-6 col-lg-3">
-            {% include "partials/cards/step.html" with step="4" title=content.account_step_4_title|default:"Redirection vers la plateforme"|editable_textarea:editable_textareas.account_step_4_title description=content.account_step_4_description|default:"Vous serez redirigés automatiquement vers la plateforme de tickets"|editable_textarea:editable_textareas.account_step_4_description %}
+            <!-- Step 4 -->
+            <div class="col-md-6 col-lg-3">
+                {% include "partials/cards/step.html" with step="4" title=content.account_step_4_title|default:"Redirection vers la plateforme"|editable_textarea:editable_textareas.account_step_4_title description=content.account_step_4_description|default:"Vous serez redirigés automatiquement vers la plateforme de tickets"|editable_textarea:editable_textareas.account_step_4_description %}
+            </div>
         </div>
     </div>
-</div>
 
-<!-- SignIn Steps Section -->
-<div class="py-5">
-    <h2 class="text-center mb-5 fw-bold">{{ content.sia_account_title|default:"Comment créer son compte SIA ?"|safe|editable_textarea:editable_textareas.sia_account_title }}</h2>
+    <!-- SignIn Steps Section -->
+    <div class="py-5">
+        <h2 class="text-center mb-5 fw-bold">{{ content.sia_account_title|default:"Comment créer son compte SIA ?"|safe|editable_textarea:editable_textareas.sia_account_title }}</h2>
 
-    <div class="row g-4">
-        <!-- Step 1 -->
-        <div class="col-md-4 col-lg-4">
-            {% include "partials/cards/step.html" with step="1" cta_label=content.sia_step_1_button|default:"Accéder au SSO"|editable_textarea:editable_textareas.sia_step_1_button cta_url="https://links.uttnetgroup.fr/register" cta_target="_blank" %}
-        </div>
+        <div class="row g-4">
+            <!-- Step 1 -->
+            <div class="col-md-4 col-lg-4">
+                {% include "partials/cards/step.html" with step="1" cta_label=content.sia_step_1_button|default:"Accéder au SSO"|editable_textarea:editable_textareas.sia_step_1_button cta_url="https://links.uttnetgroup.fr/register" cta_target="_blank" %}
+            </div>
 
-        <!-- Step 2 -->
-        <div class="col-md-4 col-lg-4">
-            {% include "partials/cards/step.html" with step="2" title=content.sia_step_2_title|default:"Créer votre compte SIA"|editable_textarea:editable_textareas.sia_step_2_title description=content.sia_step_2_description|default:"Remplir le formulaire d'inscription avec votre adresse email @utt.fr"|editable_textarea:editable_textareas.sia_step_2_description %}
-        </div>
+            <!-- Step 2 -->
+            <div class="col-md-4 col-lg-4">
+                {% include "partials/cards/step.html" with step="2" title=content.sia_step_2_title|default:"Créer votre compte SIA"|editable_textarea:editable_textareas.sia_step_2_title description=content.sia_step_2_description|default:"Remplir le formulaire d'inscription avec votre adresse email @utt.fr"|editable_textarea:editable_textareas.sia_step_2_description %}
+            </div>
 
-        <!-- Step 3 -->
-        <div class="col-md-4 col-lg-4">
-            {% include "partials/cards/step.html" with step="3" title=content.sia_step_3_title|default:"Validation de l'email"|editable_textarea:editable_textareas.sia_step_3_title description=content.sia_step_3_description|default:"Vous recevez un email de validation à votre adresse @utt.fr"|editable_textarea:editable_textareas.sia_step_3_description %}
-        </div>
+            <!-- Step 3 -->
+            <div class="col-md-4 col-lg-4">
+                {% include "partials/cards/step.html" with step="3" title=content.sia_step_3_title|default:"Validation de l'email"|editable_textarea:editable_textareas.sia_step_3_title description=content.sia_step_3_description|default:"Vous recevez un email de validation à votre adresse @utt.fr"|editable_textarea:editable_textareas.sia_step_3_description %}
+            </div>
 
-    </div>
-</div>
-
-<!-- Platform Opening Steps Section -->
-<div class="py-5">
-    <h2 class="text-center mb-5 fw-bold">{{ content.create_ticket_title|default:"Comment créer un ticket ?"|safe|editable_textarea:editable_textareas.create_ticket_title }}</h2>
-
-    <div class="row g-4">
-        <!-- Step 1 -->
-        <div class="col-md-6 col-lg-3">
-            {% include "partials/cards/step.html" with step="1" title=content.create_step_1_title|default:"Appuyer sur le bouton +"|editable_textarea:editable_textareas.create_step_1_title description=content.create_step_1_description|default:"Il s'agit du bouton + vert en bas à gauche"|editable_textarea:editable_textareas.create_step_1_description %}
-        </div>
-
-        <!-- Step 2 -->
-        <div class="col-md-6 col-lg-3">
-            {% include "partials/cards/step.html" with step="2" title=content.create_step_2_title|default:"Choisir un groupe"|editable_textarea:editable_textareas.create_step_2_title description=content.create_step_2_description|default:"Il s'agit du service qui traitera le ticket en fonction du type de demande"|editable_textarea:editable_textareas.create_step_2_description %}
-        </div>
-
-        <!-- Step 3 -->
-        <div class="col-md-6 col-lg-3">
-            {% include "partials/cards/step.html" with step="3" title=content.create_step_3_title|default:"Remplir les champs"|editable_textarea:editable_textareas.create_step_3_title description=content.create_step_3_description|default:"Remplir les différents champs requis en fonction du groupe sélectionné"|editable_textarea:editable_textareas.create_step_3_description %}
-        </div>
-
-        <!-- Step 4 -->
-        <div class="col-md-6 col-lg-3">
-            {% include "partials/cards/step.html" with step="4" title=content.create_step_4_title|default:"Pièces jointes"|editable_textarea:editable_textareas.create_step_4_title description=content.create_step_4_description|default:"Si nécessaire"|editable_textarea:editable_textareas.create_step_4_description %}
-        </div>
-
-        <!-- Step 5 -->
-        <div class="col-md-6 col-lg-3">
-            {% include "partials/cards/step.html" with step="5" title=content.create_step_5_title|default:"Enregistrement"|editable_textarea:editable_textareas.create_step_5_title description=content.create_step_5_description|default:"Cliquer sur Créer"|editable_textarea:editable_textareas.create_step_5_description %}
-        </div>
-
-        <!-- Step 6 -->
-        <div class="col-md-6 col-lg-3">
-            {% include "partials/cards/step.html" with step="6" title=content.create_step_6_title|default:"Mail de confirmation"|editable_textarea:editable_textareas.create_step_6_title description=content.create_step_6_description|default:"Un mail de confirmation vous sera envoyé"|editable_textarea:editable_textareas.create_step_6_description %}
-        </div>
-
-        <!-- Step 7 -->
-        <div class="col-md-6 col-lg-3">
-            {% include "partials/cards/step.html" with step="7" title=content.create_step_7_title|default:"Traitement"|editable_textarea:editable_textareas.create_step_7_title description=content.create_step_7_description|default:"Le ticket est traité par le service concerné, vous recevrez un mail de mise à jour"|editable_textarea:editable_textareas.create_step_7_description %}
         </div>
     </div>
-</div>
 
-<!-- CTA Section -->
-{% include "partials/cta.html" %}
+    <!-- Platform Opening Steps Section -->
+    <div class="py-5">
+        <h2 class="text-center mb-5 fw-bold">{{ content.create_ticket_title|default:"Comment créer un ticket ?"|safe|editable_textarea:editable_textareas.create_ticket_title }}</h2>
+
+        <div class="row g-4">
+            <!-- Step 1 -->
+            <div class="col-md-6 col-lg-3">
+                {% include "partials/cards/step.html" with step="1" title=content.create_step_1_title|default:"Appuyer sur le bouton +"|editable_textarea:editable_textareas.create_step_1_title description=content.create_step_1_description|default:"Il s'agit du bouton + vert en bas à gauche"|editable_textarea:editable_textareas.create_step_1_description %}
+            </div>
+
+            <!-- Step 2 -->
+            <div class="col-md-6 col-lg-3">
+                {% include "partials/cards/step.html" with step="2" title=content.create_step_2_title|default:"Choisir un groupe"|editable_textarea:editable_textareas.create_step_2_title description=content.create_step_2_description|default:"Il s'agit du service qui traitera le ticket en fonction du type de demande"|editable_textarea:editable_textareas.create_step_2_description %}
+            </div>
+
+            <!-- Step 3 -->
+            <div class="col-md-6 col-lg-3">
+                {% include "partials/cards/step.html" with step="3" title=content.create_step_3_title|default:"Remplir les champs"|editable_textarea:editable_textareas.create_step_3_title description=content.create_step_3_description|default:"Remplir les différents champs requis en fonction du groupe sélectionné"|editable_textarea:editable_textareas.create_step_3_description %}
+            </div>
+
+            <!-- Step 4 -->
+            <div class="col-md-6 col-lg-3">
+                {% include "partials/cards/step.html" with step="4" title=content.create_step_4_title|default:"Pièces jointes"|editable_textarea:editable_textareas.create_step_4_title description=content.create_step_4_description|default:"Si nécessaire"|editable_textarea:editable_textareas.create_step_4_description %}
+            </div>
+
+            <!-- Step 5 -->
+            <div class="col-md-6 col-lg-3">
+                {% include "partials/cards/step.html" with step="5" title=content.create_step_5_title|default:"Enregistrement"|editable_textarea:editable_textareas.create_step_5_title description=content.create_step_5_description|default:"Cliquer sur Créer"|editable_textarea:editable_textareas.create_step_5_description %}
+            </div>
+
+            <!-- Step 6 -->
+            <div class="col-md-6 col-lg-3">
+                {% include "partials/cards/step.html" with step="6" title=content.create_step_6_title|default:"Mail de confirmation"|editable_textarea:editable_textareas.create_step_6_title description=content.create_step_6_description|default:"Un mail de confirmation vous sera envoyé"|editable_textarea:editable_textareas.create_step_6_description %}
+            </div>
+
+            <!-- Step 7 -->
+            <div class="col-md-6 col-lg-3">
+                {% include "partials/cards/step.html" with step="7" title=content.create_step_7_title|default:"Traitement"|editable_textarea:editable_textareas.create_step_7_title description=content.create_step_7_description|default:"Le ticket est traité par le service concerné, vous recevrez un mail de mise à jour"|editable_textarea:editable_textareas.create_step_7_description %}
+            </div>
+        </div>
+    </div>
+
+    <!-- CTA Section -->
+    {% include "partials/cta.html" %}
 
 </div>
 
