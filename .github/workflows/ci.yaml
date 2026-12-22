@@ -98,7 +98,7 @@ jobs:
 
     needs:
       - lint
-      - tests
+      - test
       - security
 
     steps:
