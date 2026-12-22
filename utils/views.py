@@ -61,8 +61,14 @@ def common_data(
     seo: dict[str, Any] | None = None,
 ):
 
-    page_path = "home" if request and request.path == "/" else request.path.strip("/") if request else ""
-    page_seo = get_page_infos(page_path)
+    page_path = (
+        "home"
+        if request and request.path == "/"
+        else request.path.strip("/")
+        if request
+        else ""
+    )
+    page_seo: dict[str, Any] = dict(get_page_infos(page_path) or {})
     page_seo.update(seo or {})
     page_textareas = get_textareas(page_path) if request else {}
     user = getattr(request, "user", None)
@@ -74,9 +80,15 @@ def common_data(
         and page_path in PAGE_TEXTAREA_KEYS
     )
     can_edit_textareas = bool(
-        is_editor and user.has_perm("core.change_textarea")
+        user is not None
+        and is_editor
+        and user.has_perm("core.change_textarea")
     )
-    can_edit_page_fields = bool(is_editor and user.has_perm("core.change_page"))
+    can_edit_page_fields = bool(
+        user is not None
+        and is_editor
+        and user.has_perm("core.change_page")
+    )
     can_edit_content = can_edit_textareas or can_edit_page_fields
     page = page_seo.get("page")
     if (

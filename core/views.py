@@ -9,6 +9,16 @@ from core.initial_textareas import PAGE_TEXTAREA_KEYS
 from core.models import Page, TextArea, TextEditLog
 from core.sanitization import sanitize_rich_text
 
+from typing import Any, TypeAlias
+
+AuditEntry: TypeAlias = tuple[
+    Page | TextArea,
+    str,
+    Any,
+    str,
+    str,
+]
+
 MAX_TEXT_LENGTH = 100_000
 MAX_EDIT_ITEMS = 500
 
@@ -122,7 +132,7 @@ def save_inline_text(request):
 
         changed_textareas = []
         changed_pages = {}
-        audit_entries = []
+        audit_entries: list[AuditEntry] = []
         for kind, page_path, key, value in validated_items:
             if kind == "textarea":
                 textarea = textareas[(page_path, key)]

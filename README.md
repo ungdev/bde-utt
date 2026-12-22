@@ -1,6 +1,7 @@
 # Site BDE (Django)
 
 Application Django du BDE, avec :
+
 - front public (`showcase`)
 - espace membres (`members`)
 - administration Django (URL configurable)
@@ -9,7 +10,7 @@ Application Django du BDE, avec :
 
 ## Stack technique
 
-- Python 3.12
+- Python 3.15
 - Django 5.2
 - MySQL/MariaDB (`mysqlclient`)
 - Gunicorn
@@ -19,7 +20,8 @@ Application Django du BDE, avec :
 
 ### Pour un lancement local (sans Docker)
 
-- Python 3.12+
+- Python 3.15+
+- [`uv`](https://docs.astral.sh/uv/) pour la gestion de l'environnement Python (optionnel)
 - MySQL ou MariaDB en local
 - Outils de compilation (Linux) : `build-essential`, `pkg-config`, `default-libmysqlclient-dev`
 
@@ -75,12 +77,39 @@ En production, définir `DEBUG=False`, `DEV_MODE=False`, `ALLOWED_HOSTS` avec le
 ## Configuration en DB
 
 Dans la table `Setting`, les paramètres suivants peuvent être renseignés:
+
 - `google_calendar_src`: lien `src` pour l'iFrame Google Calendar de la page `/events` (affiché si renseigné)
 - `google_calendar_mode`: configuration du mode de l'iFrame Google Calendar de la page `/events` (`WEEK`, `MONTH`...)
 
 ## Démarrage en local (sans Docker)
 
-### 1) Créer l'environnement Python
+### 1) Créer l'environnement Python avec `uv`
+
+[`uv`](https://docs.astral.sh/uv/) permet de créer l'environnement virtuel et d'installer
+les dépendances du projet sans passer par `pip` directement.
+
+Installer `uv`, puis créer un environnement Python 3.15 :
+
+```bash
+uv python install 3.15
+uv venv --python 3.15 .venv
+uv pip install --python .venv/bin/python -r requirements.txt
+```
+
+Avec ce mode, les commandes peuvent être exécutées directement avec :
+
+```bash
+uv run --python .venv/bin/python python manage.py migrate
+uv run --python .venv/bin/python python manage.py runserver
+```
+
+Il est également possible d'activer l'environnement virtuel :
+
+```bash
+source .venv/bin/activate
+```
+
+Une installation classique avec `venv` reste disponible :
 
 ```bash
 python3 -m venv .venv
@@ -117,6 +146,68 @@ Les modifications de contenu conservent une trace avant/après, visible dans l�
 
 Application disponible sur `http://127.0.0.1:8000`.
 
+## Tests unitaires
+
+Les tests utilisent Django `TestCase` et nécessitent une base MySQL/MariaDB accessible
+avec les informations de connexion configurées dans `.env` ou dans les variables
+d'environnement.
+
+Après avoir installé les dépendances avec `uv`, exécuter toute la suite avec :
+
+```bash
+uv run --python .venv/bin/python python manage.py test --no-input --verbosity=2
+```
+
+La même commande avec l'environnement virtuel activé est :
+
+```bash
+python manage.py test --no-input --verbosity=2
+```
+
+Pour lancer uniquement les tests d'une application :
+
+```bash
+python manage.py test showcase
+python manage.py test members
+python manage.py test bde
+python manage.py test auth
+```
+
+Avant de lancer les tests, la base doit autoriser Django à créer une base temporaire
+du type `test_<DB_NAME>`. Exemple avec MariaDB :
+
+```sql
+CREATE DATABASE bde CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+CREATE USER 'testuser'@'localhost' IDENTIFIED BY 'testpass';
+GRANT ALL PRIVILEGES ON *.* TO 'testuser'@'localhost' WITH GRANT OPTION;
+FLUSH PRIVILEGES;
+```
+
+Le test crée et supprime automatiquement sa propre base `test_*`; il ne modifie pas
+directement la base configurée dans `DB_NAME`.
+
+Exemple de variables utilisées pour les tests :
+
+```dotenv
+SECRET_KEY=test-secret
+DEBUG=False
+ALLOWED_HOSTS=*
+SESSION_COOKIE_SECURE=False
+CSRF_COOKIE_SECURE=False
+
+DB_NAME=bde
+DB_USER=testuser
+DB_PASSWORD=testpass
+DB_HOST=127.0.0.1
+DB_PORT=3306
+```
+
+La CI utilise MariaDB 11 et exécute les tests avec :
+
+```bash
+python manage.py test --no-input --verbosity=2
+```
+
 ## Démarrage avec Docker Compose
 
 ### 1) Préparer `.env`
@@ -135,6 +226,7 @@ docker compose up --build
 ```
 
 Le conteneur exécute automatiquement :
+
 - `python manage.py migrate`
 - `python -m bde.generate_robots`
 - `gunicorn bde.wsgi:application --bind 0.0.0.0:8000`
@@ -155,12 +247,15 @@ docker run -p 8000:8000 --env-file .env --add-host=host.docker.internal:host-gat
 ## Commandes utiles
 
 ```bash
-# tests
-python manage.py test
+# tests avec uv
+uv run --python .venv/bin/python python manage.py test --no-input --verbosity=2
+
+# tests avec le venv actif
+python manage.py test --no-input --verbosity=2
 
 # lint/type-check
 pylint bde members showcase auth utils
-mypy .
+uv run --python .venv/bin/python mypy --config-file mypy.ini .
 
 # logs Docker
 docker compose logs -f web

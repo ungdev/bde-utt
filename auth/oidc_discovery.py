@@ -4,7 +4,7 @@ from urllib.parse import urlsplit
 import requests
 from django.conf import settings
 from django.core.exceptions import ImproperlyConfigured
-from mozilla_django_oidc.utils import import_from_settings
+from mozilla_django_oidc.utils import import_from_settings  # type: ignore[import-untyped]
 
 
 DISCOVERY_SETTING_KEYS = {

@@ -30,7 +30,7 @@ def board(request):
     members.sort(
         key=lambda m: (
             role_order.index(m.role) if m.role in role_order else len(role_order),
-            cast(User, m.user).last_name,
+            m.user.last_name,
         ),
     )
 

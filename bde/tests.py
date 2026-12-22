@@ -1,6 +1,11 @@
-from django.test import SimpleTestCase, override_settings
+from django.test import SimpleTestCase
+from unittest.mock import patch
 
 from bde.generate_robots import get_robots_content
+from django.contrib.auth.models import User
+from django.test import TestCase
+
+from core.models import Setting
 
 
 class SEOInfrastructureTests(SimpleTestCase):
@@ -11,7 +16,7 @@ class SEOInfrastructureTests(SimpleTestCase):
         self.assertContains(response, "/members/")
         self.assertContains(response, "/events/")
 
-    @override_settings(DEBUG=True)
+    @patch.dict("os.environ", {"DEV_MODE": "False"}, clear=False)
     def test_robots_declares_sitemap(self):
         robots = get_robots_content()
 

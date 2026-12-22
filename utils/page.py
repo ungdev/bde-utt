@@ -1,4 +1,16 @@
 from core.models import Page
+from typing import NotRequired, TypedDict
+
+class PageInfos(TypedDict):
+    seo_title: NotRequired[str]
+    seo_description: NotRequired[str]
+    seo_canonical_url: NotRequired[str]
+    seo_og_title: NotRequired[str]
+    seo_og_description: NotRequired[str]
+    seo_og_type: NotRequired[str]
+    seo_og_image: NotRequired[str]
+    page: NotRequired[dict[str, str]]
+    under_construction: NotRequired[bool]
 
 
 def _page_content(page: Page) -> dict[str, str]:
@@ -9,10 +21,10 @@ def _page_content(page: Page) -> dict[str, str]:
 	}
 
 
-def get_page_infos(page_path: str) -> dict[str, str]:
+def get_page_infos(page_path: str) -> PageInfos | None:
 	page = Page.objects.filter(path=page_path).first()
 	if page is None:
-		return {}
+		return None
 
 	return {
 		"seo_title": page.seo_title,
