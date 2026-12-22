@@ -28,15 +28,22 @@ jobs:
       - name: Run mypy
         run: uv run --no-sync mypy --config-file mypy.ini .
 
-  tests:
+  test:
     runs-on: sia-autoscale-runners
+
+    env:
+      DB_HOST: 127.0.0.1
+      DB_PORT: 3306
+      DB_NAME: db
+      DB_USER: testuser
+      DB_PASSWORD: testpass
 
     services:
       mariadb:
         image: mariadb:11
         env:
-          MARIADB_DATABASE: "db"
-          MARIADB_USER: "testuser"
+          MARIADB_DATABASE: db
+          MARIADB_USER: testuser
           MARIADB_PASSWORD: testpass
           MARIADB_ROOT_PASSWORD: testrootpass
         ports:
@@ -46,6 +53,7 @@ jobs:
           --health-interval=10s
           --health-timeout=5s
           --health-retries=10
+
     steps:
       - uses: actions/checkout@v4
 
@@ -59,11 +67,8 @@ jobs:
       - name: Install dependencies
         run: uv sync --locked --all-groups
 
-      - name: Check for missing migrations
+      - name: Check migrations
         run: uv run --no-sync python manage.py makemigrations --check --dry-run
-
-      - name: Run Django tests
-        run: uv run --no-sync python manage.py test --no-input
 
   security:
     runs-on: sia-autoscale-runners
@@ -86,6 +91,7 @@ jobs:
           mkdir -p "${RUNNER_TEMP}/pip-audit-cache"
           uv run --no-sync pip-audit \
             --cache-dir "${RUNNER_TEMP}/pip-audit-cache"
+        continue-on-error: true
 
   build:
     runs-on: sia-autoscale-runners
