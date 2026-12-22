@@ -56,11 +56,6 @@ jobs:
           python-version: "3.15"
           enable-cache: true
 
-      - name: Install MySQL system dependencies
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y pkg-config default-libmysqlclient-dev build-essential mariadb-client
-
       - name: Install dependencies
         run: uv sync --locked --all-groups
 
@@ -88,6 +83,8 @@ jobs:
 
       - name: Audit dependencies
         run: uv run --no-sync pip-audit
+        env:
+          XDG_CACHE_HOME: ${{ runner.temp }}/.cache
 
   build:
     runs-on: sia-autoscale-runners
