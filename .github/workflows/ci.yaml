@@ -27,22 +27,11 @@ jobs:
       - name: Install dependencies
         run: uv sync --locked --all-groups
 
-      - name: Debug Django initialization
-        env:
-          DJANGO_SETTINGS_MODULE: bde.settings
-        run: |
-          uv run python -c "
-          import django
-          print('Django version:', django.get_version())
-          django.setup()
-          print('Django setup: OK')
-          "
-
       - name: Run mypy
         env:
           DJANGO_SETTINGS_MODULE: bde.settings
           DEBUG: "True"
-          ALLOWED_HOSTS: localhost,127.0.0.1
+          ALLOWED_HOSTS: localhost
         run: uv run --no-sync mypy --show-traceback --config-file mypy.ini .
 
   test:
