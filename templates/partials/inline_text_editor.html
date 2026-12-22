@@ -1,0 +1,24 @@
+<aside id="db-text-editor" class="db-text-editor" data-save-url="{% url 'save-inline-text' %}" aria-label="Édition des textes">
+    <form id="db-text-csrf" hidden>{% csrf_token %}</form>
+    <span class="db-text-editor__label">Options d'édition</span>
+    <button id="db-text-edit" type="button" class="btn btn-primary btn-sm">
+        Modifier cette page
+    </button>
+    <a href="{% url 'admin:index' %}" target="_blank" rel="noopener noreferrer">
+        <button id="admin-page-link" type="button" class="btn btn-outline-primary btn-sm">
+            Interface d'administration
+        </button>
+    </a>
+    <div id="db-text-controls" class="db-text-editor__controls" hidden>
+        <p>Cliquez sur un texte pour le modifier.</p>
+        <div class="d-flex gap-2">
+            <button id="db-text-save" type="button" class="btn btn-success btn-sm">
+                Enregistrer
+            </button>
+            <button id="db-text-cancel" type="button" class="btn btn-outline-secondary btn-sm">
+                Annuler
+            </button>
+        </div>
+    </div>
+    <p id="db-text-status" class="db-text-editor__status" role="status" aria-live="polite"></p>
+</aside>

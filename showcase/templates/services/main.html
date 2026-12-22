@@ -7,14 +7,14 @@
 <div class="container py-5">
 
     <!-- Hero Section -->
-    {% with title="Les Services du BDE" %}
-    {% with subtitle="Le Bureau Des Étudiants a à cœur de proposer divers services pour le confort et l'accompagnement des étudiants de l'Université de Technologie de Troyes." %}
+    {% with title=content.hero_title|default:"Les Services du BDE"|editable_textarea:editable_textareas.hero_title %}
+    {% with subtitle=content.hero_subtitle|default:"Le Bureau Des Étudiants a à cœur de proposer divers services pour le confort et l'accompagnement des étudiants de l'Université de Technologie de Troyes."|editable_textarea:editable_textareas.hero_subtitle %}
     {% include "partials/hero.html" %}
     {% endwith %}{% endwith %}
 
     <!-- Main Services Section -->
     <div class="mb-5">
-        {% include "partials/title.html" with title="Nos Services Principaux" %}
+        {% include "partials/title.html" with title=content.services_title|default:"Nos Services Principaux"|editable_textarea:editable_textareas.services_title %}
 
         <div class="row g-4">
             <!-- Foyer Card -->

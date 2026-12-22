@@ -33,6 +33,9 @@
 
     <link href="/static/css/bootstrap.css" rel="stylesheet">
     <link href="/static/css/main.css" rel="stylesheet">
+    {% if can_edit_content %}
+    <link href="/static/css/inline_text_editor.css" rel="stylesheet">
+    {% endif %}
     {% block head %}{% endblock %}
 </head>
 
@@ -48,6 +51,10 @@
 
     {% block nav %}{% endblock %}
 
+    {% if can_edit_content %}
+    {% include "partials/inline_text_editor.html" %}
+    {% endif %}
+
     {% block content %}{% endblock %}
 
     {% block partials %}{% endblock %}
@@ -56,5 +63,8 @@
 
     <script src="/static/js/bootstrap.js"></script>
     <script src="/static/js/parallax.js"></script>
+    {% if can_edit_content %}
+    <script src="/static/js/inline_text_editor.js" defer></script>
+    {% endif %}
     {% block script %}{% endblock %}
 </body>

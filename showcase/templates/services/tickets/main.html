@@ -7,34 +7,28 @@
 <div class="container py-5">
 
     <!-- Hero Section -->
-    {% with title="Plateforme de Tickets" %}
-    {% with subtitle="Lorem ipsum dolor sit amet consectetur adipisicing elit. Numquam nam, quo facere tempore" %}
+    {% with title=page.title %}
+    {% with subtitle=page.description %}
     {% include "partials/hero.html" %}
     {% endwith %}{% endwith %}
 
+    <!-- Construction Card -->
+    {% if under_construction %}
+    {% include "partials/cards/construction.html" %}
+    {% endif %}
+
     <div class="py-5">
-        {% include "partials/title.html" with title="C'est quoi ?" %}
+        {% include "partials/title.html" with title=content.what_is_title|default:"C'est quoi ?"|editable_textarea:editable_textareas.what_is_title %}
 
         <p class="fs-5 text-justify">
-            Afin de centraliser les demandes, nous avons mis en place une plateforme dédiée
-            accessible à l'ensemble des étudiants de l'UTT. Cette plateforme de tickets permet de gérer efficacement les
-            demandes liées à nos services, en assurant un suivi transparent et une communication fluide entre les
-            étudiants et les équipes du BDE. Que ce soit pour demander un prêt de matériel, signaler un problème,
-            proposer un évènement, faire une suggestion ou demander de l'aide, la plateforme de tickets est votre point
-            de contact privilégié pour toutes vos interactions avec le BDE.
-
-            <br><br>
-
-            Techniquement, la plateforme est basée sur Zammad, un logiciel de gestion de tickets open-source et hébergée
-            sur le Système d'Information des Associations de l'UTT Net Group. Elle est accessible à l'adresse
-            <a href="https://tickets.uttnetgroup.fr" target="_blank" class="fw-bold">https://tickets.uttnetgroup.fr</a>.
+            {{ content.cest_quoi|safe|editable_textarea:editable_textareas.cest_quoi }}
         </p>
 
     </div>
 
     <!-- Description types de tickets -->
     <div class="py-5">
-        {% include "partials/title.html" with title="Quels types de tickets ?" %}
+        {% include "partials/title.html" with title=content.ticket_types_title|default:"Quels types de tickets ?"|editable_textarea:editable_textareas.ticket_types_title %}
 
         <div class="container my-4">
             <div class="list-group">
@@ -42,147 +36,194 @@
                 <div class="list-group-item p-3 mb-3 shadow rounded">
                     <div class="d-flex justify-content-between align-items-start">
                         <h5 class="mb-1">
-                            🎫 Tickets Notification d'évènements
-                            <span class="badge border border-danger text-danger bg-transparent">Obligatoire</span>
+                            {{ content.ticket_category_title_1|safe|editable_textarea:editable_textareas.ticket_category_title_1 }}
+                            <span class="badge border border-danger text-danger bg-transparent">{{ content.ticket_mandatory_label|default:"Obligatoire"|safe|editable_textarea:editable_textareas.ticket_mandatory_label }}</span>
                         </h5>
                     </div>
                     <p class="mb-2">
-                        Pour tous les évènements organisés par les clubs et associations.
-                        Permet également de réserver des salles / amphis.
+                        {{ content.ticket_category_description_1|safe|editable_textarea:editable_textareas.ticket_category_description_1 }}
                     </p>
-                    <small class="text-muted">⏱ Délais : <b>avant le mercredi de la semaine précédante</b></small>
+                    <small class="text-muted">⏱ {{ content.ticket_deadline_label|default:"Délais :"|safe|editable_textarea:editable_textareas.ticket_deadline_label }} <b>{{ content.ticket_category_deadline_1|safe|editable_textarea:editable_textareas.ticket_category_deadline_1 }}</b></small>
                 </div>
 
                 <div class="list-group-item p-3 mb-3 shadow rounded">
-                    <h5 class="mb-1">⛺ Tickets Prêt de matériel</h5>
+                    <div class="d-flex justify-content-between align-items-start">
+                        <h5 class="mb-1">
+                            <<<<<<< Updated upstream {{ content.ticket_category_title_2|safe }} </h5>
+                    </div>
                     <p class="mb-2">
-                        Pour emprunter du matériel du BDE (crêpières, tente, matériel électrique, etc.).
+                        {{ content.ticket_category_description_2|safe }}
                     </p>
-                    <small class="text-muted">⏱ Délais : <b>au moins 48h avant</b></small>
+                    <small class="text-muted">⏱ Délais : <b>{{ content.ticket_category_deadline_2|safe }}</b></small>
+                    =======
+                    {{ content.ticket_category_title_2|safe|editable_textarea:editable_textareas.ticket_category_title_2 }}
+                    </h5>
                 </div>
-
-                <div class="list-group-item p-3 mb-3 shadow rounded">
-                    <h5 class="mb-1">💰 Tickets Trésorerie</h5>
-                    <p class="mb-2">
-                        Demandes financières : remboursement, subvention, TPE, etc.
-                    </p>
-                    <small class="text-muted">⏱ Délais : <b>au moins 48h avant</b></small>
-                </div>
-
-                <div class="list-group-item p-3 mb-3 shadow rounded">
-                    <h5 class="mb-1">📢 Tickets Communication</h5>
-                    <p class="mb-2">
-                        Affichage sur écrans, diffusion dans les act'UTT.
-                    </p>
-                    <small class="text-muted">⏱ Délais : <b>avant le mercredi précédant la diffusion</b></small>
-                </div>
-
-                <div class="list-group-item p-3 shadow rounded">
-                    <h5 class="mb-1">🎚️ Tickets Faders Son & Lumières</h5>
-                    <p class="mb-2">
-                        Sonorisation et éclairage des évènements.
-                    </p>
-                    <small class="text-muted">⏱ Délais : <b>au moins 1 semaine avant</b></small>
-                </div>
-
+                <p class="mb-2">
+                    {{ content.ticket_category_description_2|safe|editable_textarea:editable_textareas.ticket_category_description_2 }}
+                </p>
+                <small class="text-muted">⏱ {{ content.ticket_deadline_label|default:"Délais :"|safe|editable_textarea:editable_textareas.ticket_deadline_label }} <b>{{ content.ticket_category_deadline_2|safe|editable_textarea:editable_textareas.ticket_category_deadline_2 }}</b></small>
+                >>>>>>> Stashed changes
             </div>
+
+            <div class="list-group-item p-3 mb-3 shadow rounded">
+                <div class="d-flex justify-content-between align-items-start">
+                    <h5 class="mb-1">
+                        <<<<<<< Updated upstream {{ content.ticket_category_title_3|safe }} </h5>
+                </div>
+                <p class="mb-2">
+                    {{ content.ticket_category_description_3|safe }}
+                </p>
+                <small class="text-muted">⏱ Délais : <b>{{ content.ticket_category_deadline_3|safe }}</b></small>
+                =======
+                {{ content.ticket_category_title_3|safe|editable_textarea:editable_textareas.ticket_category_title_3 }}
+                </h5>
+            </div>
+            <p class="mb-2">
+                {{ content.ticket_category_description_3|safe|editable_textarea:editable_textareas.ticket_category_description_3 }}
+            </p>
+            <small class="text-muted">⏱ {{ content.ticket_deadline_label|default:"Délais :"|safe|editable_textarea:editable_textareas.ticket_deadline_label }} <b>{{ content.ticket_category_deadline_3|safe|editable_textarea:editable_textareas.ticket_category_deadline_3 }}</b></small>
+            >>>>>>> Stashed changes
         </div>
+
+        <div class="list-group-item p-3 mb-3 shadow rounded">
+            <div class="d-flex justify-content-between align-items-start">
+                <h5 class="mb-1">
+                    <<<<<<< Updated upstream {{ content.ticket_category_title_4|safe }} </h5>
+            </div>
+            <p class="mb-2">
+                {{ content.ticket_category_description_4|safe }}
+            </p>
+            <small class="text-muted">⏱ Délais : <b>{{ content.ticket_category_deadline_4|safe }}</b></small>
+            =======
+            {{ content.ticket_category_title_4|safe|editable_textarea:editable_textareas.ticket_category_title_4 }}
+            </h5>
+        </div>
+        <p class="mb-2">
+            {{ content.ticket_category_description_4|safe|editable_textarea:editable_textareas.ticket_category_description_4 }}
+        </p>
+        <small class="text-muted">⏱ {{ content.ticket_deadline_label|default:"Délais :"|safe|editable_textarea:editable_textareas.ticket_deadline_label }} <b>{{ content.ticket_category_deadline_4|safe|editable_textarea:editable_textareas.ticket_category_deadline_4 }}</b></small>
+        >>>>>>> Stashed changes
     </div>
 
-    <!-- Platform Opening Steps Section -->
-    <div class="py-5">
-        <h2 class="text-center mb-5 fw-bold">Comment accéder à son compte ?</h2>
+    <div class="list-group-item p-3 mb-3 shadow rounded">
+        <div class="d-flex justify-content-between align-items-start">
+            <h5 class="mb-1">
+                <<<<<<< Updated upstream {{ content.ticket_category_title_5|safe }} </h5>
+        </div>
+        <p class="mb-2">
+            {{ content.ticket_category_description_5|safe }}
+        </p>
+        <small class="text-muted">⏱ Délais : <b>{{ content.ticket_category_deadline_5|safe }}</b></small>
+        =======
+        {{ content.ticket_category_title_5|safe|editable_textarea:editable_textareas.ticket_category_title_5 }}
+        </h5>
+    </div>
+    <p class="mb-2">
+        {{ content.ticket_category_description_5|safe|editable_textarea:editable_textareas.ticket_category_description_5 }}
+    </p>
+    <small class="text-muted">⏱ {{ content.ticket_deadline_label|default:"Délais :"|safe|editable_textarea:editable_textareas.ticket_deadline_label }} <b>{{ content.ticket_category_deadline_5|safe|editable_textarea:editable_textareas.ticket_category_deadline_5 }}</b></small>
+    >>>>>>> Stashed changes
+</div>
 
-        <div class="row g-4">
-            <!-- Step 1 -->
-            <div class="col-md-6 col-lg-3">
-                {% include "partials/cards/step.html" with step="1" cta_label="Accéder à la plateforme" cta_url="https://tickets.uttnetgroup.fr" cta_target="_blank" %}
-            </div>
+</div>
+</div>
+</div>
 
-            <!-- Step 2 -->
-            <div class="col-md-6 col-lg-3">
-                {% include "partials/cards/step.html" with step="2" title="Choix du mode de connexion" description="Sélectionner l'option Connexion avec compte SIA" %}
-            </div>
+<!-- Platform Opening Steps Section -->
+<div class="py-5">
+    <h2 class="text-center mb-5 fw-bold">{{ content.account_access_title|default:"Comment accéder à son compte ?"|safe|editable_textarea:editable_textareas.account_access_title }}</h2>
 
-            <!-- Step 3 -->
-            <div class="col-md-6 col-lg-3">
-                {% include "partials/cards/step.html" with step="3" title="Connexion SIA" description="Entrer vos identifiants SIA" %}
-            </div>
+    <div class="row g-4">
+        <!-- Step 1 -->
+        <div class="col-md-6 col-lg-3">
+            {% include "partials/cards/step.html" with step="1" cta_label=content.account_step_1_button|default:"Accéder à la plateforme"|editable_textarea:editable_textareas.account_step_1_button cta_url="https://tickets.uttnetgroup.fr" cta_target="_blank" %}
+        </div>
 
-            <!-- Step 4 -->
-            <div class="col-md-6 col-lg-3">
-                {% include "partials/cards/step.html" with step="4" title="Redirection vers la plateforme" description="Vous serez redirigés automatiquement vers la plateforme de tickets" %}
-            </div>
+        <!-- Step 2 -->
+        <div class="col-md-6 col-lg-3">
+            {% include "partials/cards/step.html" with step="2" title=content.account_step_2_title|default:"Choix du mode de connexion"|editable_textarea:editable_textareas.account_step_2_title description=content.account_step_2_description|default:"Sélectionner l'option Connexion avec compte SIA"|editable_textarea:editable_textareas.account_step_2_description %}
+        </div>
+
+        <!-- Step 3 -->
+        <div class="col-md-6 col-lg-3">
+            {% include "partials/cards/step.html" with step="3" title=content.account_step_3_title|default:"Connexion SIA"|editable_textarea:editable_textareas.account_step_3_title description=content.account_step_3_description|default:"Entrer vos identifiants SIA"|editable_textarea:editable_textareas.account_step_3_description %}
+        </div>
+
+        <!-- Step 4 -->
+        <div class="col-md-6 col-lg-3">
+            {% include "partials/cards/step.html" with step="4" title=content.account_step_4_title|default:"Redirection vers la plateforme"|editable_textarea:editable_textareas.account_step_4_title description=content.account_step_4_description|default:"Vous serez redirigés automatiquement vers la plateforme de tickets"|editable_textarea:editable_textareas.account_step_4_description %}
         </div>
     </div>
+</div>
 
-    <!-- SignIn Steps Section -->
-    <div class="py-5">
-        <h2 class="text-center mb-5 fw-bold">Comment créer son compte SIA ?</h2>
+<!-- SignIn Steps Section -->
+<div class="py-5">
+    <h2 class="text-center mb-5 fw-bold">{{ content.sia_account_title|default:"Comment créer son compte SIA ?"|safe|editable_textarea:editable_textareas.sia_account_title }}</h2>
 
-        <div class="row g-4">
-            <!-- Step 1 -->
-            <div class="col-md-4 col-lg-4">
-                {% include "partials/cards/step.html" with step="1" cta_label="Accéder au SSO" cta_url="https://links.uttnetgroup.fr/register" cta_target="_blank" %}
-            </div>
+    <div class="row g-4">
+        <!-- Step 1 -->
+        <div class="col-md-4 col-lg-4">
+            {% include "partials/cards/step.html" with step="1" cta_label=content.sia_step_1_button|default:"Accéder au SSO"|editable_textarea:editable_textareas.sia_step_1_button cta_url="https://links.uttnetgroup.fr/register" cta_target="_blank" %}
+        </div>
 
-            <!-- Step 2 -->
-            <div class="col-md-4 col-lg-4">
-                {% include "partials/cards/step.html" with step="2" title="Créer votre compte SIA" description="Remplir le formulaire d'inscription avec votre adresse email @utt.fr" %}
-            </div>
+        <!-- Step 2 -->
+        <div class="col-md-4 col-lg-4">
+            {% include "partials/cards/step.html" with step="2" title=content.sia_step_2_title|default:"Créer votre compte SIA"|editable_textarea:editable_textareas.sia_step_2_title description=content.sia_step_2_description|default:"Remplir le formulaire d'inscription avec votre adresse email @utt.fr"|editable_textarea:editable_textareas.sia_step_2_description %}
+        </div>
 
-            <!-- Step 3 -->
-            <div class="col-md-4 col-lg-4">
-                {% include "partials/cards/step.html" with step="3" title="Validation de l'email" description="Vous recevez un email de validation à votre adresse @utt.fr" %}
-            </div>
+        <!-- Step 3 -->
+        <div class="col-md-4 col-lg-4">
+            {% include "partials/cards/step.html" with step="3" title=content.sia_step_3_title|default:"Validation de l'email"|editable_textarea:editable_textareas.sia_step_3_title description=content.sia_step_3_description|default:"Vous recevez un email de validation à votre adresse @utt.fr"|editable_textarea:editable_textareas.sia_step_3_description %}
+        </div>
 
+    </div>
+</div>
+
+<!-- Platform Opening Steps Section -->
+<div class="py-5">
+    <h2 class="text-center mb-5 fw-bold">{{ content.create_ticket_title|default:"Comment créer un ticket ?"|safe|editable_textarea:editable_textareas.create_ticket_title }}</h2>
+
+    <div class="row g-4">
+        <!-- Step 1 -->
+        <div class="col-md-6 col-lg-3">
+            {% include "partials/cards/step.html" with step="1" title=content.create_step_1_title|default:"Appuyer sur le bouton +"|editable_textarea:editable_textareas.create_step_1_title description=content.create_step_1_description|default:"Il s'agit du bouton + vert en bas à gauche"|editable_textarea:editable_textareas.create_step_1_description %}
+        </div>
+
+        <!-- Step 2 -->
+        <div class="col-md-6 col-lg-3">
+            {% include "partials/cards/step.html" with step="2" title=content.create_step_2_title|default:"Choisir un groupe"|editable_textarea:editable_textareas.create_step_2_title description=content.create_step_2_description|default:"Il s'agit du service qui traitera le ticket en fonction du type de demande"|editable_textarea:editable_textareas.create_step_2_description %}
+        </div>
+
+        <!-- Step 3 -->
+        <div class="col-md-6 col-lg-3">
+            {% include "partials/cards/step.html" with step="3" title=content.create_step_3_title|default:"Remplir les champs"|editable_textarea:editable_textareas.create_step_3_title description=content.create_step_3_description|default:"Remplir les différents champs requis en fonction du groupe sélectionné"|editable_textarea:editable_textareas.create_step_3_description %}
+        </div>
+
+        <!-- Step 4 -->
+        <div class="col-md-6 col-lg-3">
+            {% include "partials/cards/step.html" with step="4" title=content.create_step_4_title|default:"Pièces jointes"|editable_textarea:editable_textareas.create_step_4_title description=content.create_step_4_description|default:"Si nécessaire"|editable_textarea:editable_textareas.create_step_4_description %}
+        </div>
+
+        <!-- Step 5 -->
+        <div class="col-md-6 col-lg-3">
+            {% include "partials/cards/step.html" with step="5" title=content.create_step_5_title|default:"Enregistrement"|editable_textarea:editable_textareas.create_step_5_title description=content.create_step_5_description|default:"Cliquer sur Créer"|editable_textarea:editable_textareas.create_step_5_description %}
+        </div>
+
+        <!-- Step 6 -->
+        <div class="col-md-6 col-lg-3">
+            {% include "partials/cards/step.html" with step="6" title=content.create_step_6_title|default:"Mail de confirmation"|editable_textarea:editable_textareas.create_step_6_title description=content.create_step_6_description|default:"Un mail de confirmation vous sera envoyé"|editable_textarea:editable_textareas.create_step_6_description %}
+        </div>
+
+        <!-- Step 7 -->
+        <div class="col-md-6 col-lg-3">
+            {% include "partials/cards/step.html" with step="7" title=content.create_step_7_title|default:"Traitement"|editable_textarea:editable_textareas.create_step_7_title description=content.create_step_7_description|default:"Le ticket est traité par le service concerné, vous recevrez un mail de mise à jour"|editable_textarea:editable_textareas.create_step_7_description %}
         </div>
     </div>
+</div>
 
-    <!-- Platform Opening Steps Section -->
-    <div class="py-5">
-        <h2 class="text-center mb-5 fw-bold">Comment créer un ticket ?</h2>
-
-        <div class="row g-4">
-            <!-- Step 1 -->
-            <div class="col-md-6 col-lg-3">
-                {% include "partials/cards/step.html" with step="1" title="Appuyer sur le bouton +" description="Il s'agit du bouton + vert en bas à gauche" %}
-            </div>
-
-            <!-- Step 2 -->
-            <div class="col-md-6 col-lg-3">
-                {% include "partials/cards/step.html" with step="2" title="Choisir un groupe" description="Il s'agit du service qui traitera le ticket en fonction du type de demande" %}
-            </div>
-
-            <!-- Step 3 -->
-            <div class="col-md-6 col-lg-3">
-                {% include "partials/cards/step.html" with step="3" title="Remplir les champs" description="Remplir les différents champs requis en fonction du groupe sélectionné" %}
-            </div>
-
-            <!-- Step 4 -->
-            <div class="col-md-6 col-lg-3">
-                {% include "partials/cards/step.html" with step="4" title="Pièces jointes" description="Si nécessaire" %}
-            </div>
-
-            <!-- Step 5 -->
-            <div class="col-md-6 col-lg-3">
-                {% include "partials/cards/step.html" with step="5" title="Enregistrement" description="Cliquer sur Créer" %}
-            </div>
-
-            <!-- Step 6 -->
-            <div class="col-md-6 col-lg-3">
-                {% include "partials/cards/step.html" with step="6" title="Mail de confirmation" description="Un mail de confirmation vous sera envoyé" %}
-            </div>
-
-            <!-- Step 7 -->
-            <div class="col-md-6 col-lg-3">
-                {% include "partials/cards/step.html" with step="7" title="Traitement" description="Le ticket est traité par le service concerné, vous recevrez un mail de mise à jour" %}
-            </div>
-        </div>
-    </div>
-
-    <!-- CTA Section -->
-    {% include "partials/cta.html" %}
+<!-- CTA Section -->
+{% include "partials/cta.html" %}
 
 </div>
 

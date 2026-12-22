@@ -1,0 +1,63 @@
+body > .db-text-editor {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    width: 100%;
+    padding: 0.5rem 1rem;
+    border-bottom: 1px solid #dee2e6;
+    background: #fff;
+    box-shadow: 0 0.25rem 0.75rem rgb(0 0 0 / 12%);
+}
+
+.db-text-editor [hidden] {
+    display: none !important;
+}
+
+.db-text-editor__label {
+    color: #314069;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.db-text-editor__controls {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-left: auto;
+}
+
+.db-text-editor__controls p,
+.db-text-editor__status {
+    margin: 0;
+    font-size: 0.9rem;
+}
+
+.db-text-editor__status {
+    margin-left: auto;
+    text-align: right;
+}
+
+body.db-text-editing .db-editable-text {
+    border-radius: 0.2rem;
+    outline: 2px dashed #6c63ff;
+    outline-offset: 2px;
+    cursor: text;
+}
+
+body.db-text-editing .db-editable-text:focus {
+    outline-style: solid;
+}
+
+@media (max-width: 575.98px) {
+    body > .db-text-editor {
+        flex-wrap: wrap;
+        gap: 0.5rem;
+        padding: 0.5rem;
+    }
+
+    .db-text-editor__controls {
+        width: 100%;
+        justify-content: space-between;
+        gap: 0.5rem;
+    }
+}

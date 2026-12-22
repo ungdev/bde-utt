@@ -28,7 +28,11 @@ jobs:
         run: uv sync --locked --all-groups
 
       - name: Run mypy
-        run: uv run --no-sync mypy --config-file mypy.ini .
+        env:
+          DJANGO_SETTINGS_MODULE: bde.settings
+          DEBUG: "True"
+          ALLOWED_HOSTS: localhost
+        run: uv run --no-sync mypy --show-traceback --config-file mypy.ini .
 
   test:
     if: github.event_name != 'push'
@@ -101,7 +105,6 @@ jobs:
 
   build:
     runs-on: sia-autoscale-runners
-
     needs:
       - lint
       - test

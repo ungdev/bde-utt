@@ -1,5 +1,11 @@
+from django.contrib.auth import get_user_model
 from django.test import TestCase
+from django.urls import reverse
 
+from core.initial_pages import DEFAULT_PAGE_CONTENTS
+from core.models import Page, TextArea
+from core.initial_textareas import DEFAULT_TEXTAREA_CONTENTS, PAGE_TEXTAREA_KEYS
+from core.signals import create_missing_textareas
 from core.models import Setting
 from showcase.models import BDEEmail, BDEPhone, Partner, UsefulContact
 
@@ -55,6 +61,35 @@ class PartnerModelTest(TestCase):
             ordered_partners,
             [self.partner_disabled, self.partner_first, self.partner_second],
         )
+
+
+class ShowcaseAdminWorkflowTests(TestCase):
+    def setUp(self):
+        self.admin_user = get_user_model().objects.create_superuser(
+            username="showcase-admin",
+            email="showcase-admin@example.com",
+            password="test-password",
+        )
+        self.client.force_login(self.admin_user)
+
+    def test_contact_and_partner_lists_allow_quick_edits(self):
+        BDEEmail.objects.create(name="Bureau", email="bureau@example.com")
+        Partner.objects.create(
+            name="Partenaire",
+            description="Description",
+            icon="partners/logo.png",
+            enable=False,
+            order=0,
+        )
+
+        emails = self.client.get(reverse("admin:showcase_bdeemail_changelist"))
+        self.assertEqual(emails.status_code, 200)
+        self.assertContains(emails, 'name="form-0-email"')
+
+        partners = self.client.get(reverse("admin:showcase_partner_changelist"))
+        self.assertEqual(partners.status_code, 200)
+        self.assertContains(partners, 'name="form-0-order"')
+        self.assertContains(partners, 'name="form-0-enable"')
 
 
 class ShowcaseViewsTest(TestCase):
@@ -128,6 +163,123 @@ class ShowcaseViewsTest(TestCase):
                 self.assertEqual(response.status_code, 200)
                 self.assertTemplateUsed(response, template_name)
                 self._assert_common_data(response)
+
+    def test_contact_textareas_override_fallback_copy(self):
+        response = self.client.get("/contacts/")
+        self.assertContains(response, "Téléphone &amp; Emails")
+        self.assertContains(response, "Téléphones")
+
+        page = Page.objects.get(path="contacts")
+        TextArea.objects.filter(page=page, key="channels_title").update(
+            content="Moyens de contact"
+        )
+
+        response = self.client.get("/contacts/")
+        self.assertContains(response, "Moyens de contact")
+        self.assertNotContains(response, "Téléphone & Emails")
+
+    def test_textarea_keys_are_seeded_and_existing_content_is_preserved(self):
+        for page_path, keys in PAGE_TEXTAREA_KEYS.items():
+            with self.subTest(page_path=page_path):
+                self.assertEqual(
+                    set(
+                        TextArea.objects.filter(page__path=page_path).values_list(
+                            "key", flat=True
+                        )
+                    ),
+                    set(keys),
+                )
+
+        for (page_path, key), content in DEFAULT_TEXTAREA_CONTENTS.items():
+            with self.subTest(page_path=page_path, key=key):
+                self.assertEqual(
+                    TextArea.objects.get(page__path=page_path, key=key).content,
+                    content,
+                )
+
+        seeded_content = DEFAULT_TEXTAREA_CONTENTS[
+            ("services/clubs", "commission_contacts")
+        ]
+        self.assertEqual(
+            TextArea.objects.get(
+                page__path="services/clubs",
+                key="commission_contacts",
+            ).content,
+            seeded_content,
+        )
+
+        TextArea.objects.filter(
+            page__path="contacts",
+            key="channels_title",
+        ).update(content="Titre personnalisé")
+        TextArea.objects.filter(
+            page__path="contacts",
+            key="channels_phones_label",
+        ).update(content="")
+        create_missing_textareas(sender=None)
+        self.assertEqual(
+            TextArea.objects.get(
+                page__path="contacts",
+                key="channels_title",
+            ).content,
+            "Titre personnalisé",
+        )
+        self.assertEqual(
+            TextArea.objects.get(
+                page__path="contacts",
+                key="channels_phones_label",
+            ).content,
+            "Téléphones",
+        )
+
+    def test_page_previews_are_seeded_and_custom_metadata_is_preserved(self):
+        for page_path, (title, description) in DEFAULT_PAGE_CONTENTS.items():
+            with self.subTest(page_path=page_path):
+                page = Page.objects.get(path=page_path)
+                self.assertEqual(page.title, title)
+                self.assertEqual(page.description, description)
+
+        services_response = self.client.get("/services/")
+        self.assertContains(services_response, "Le Foyer")
+        self.assertContains(services_response, "Lieu convivial animé par des bénévoles")
+        self.assertContains(services_response, "La commission Logistique gère le prêt")
+        self.assertContains(services_response, "Découvrez les partenaires du BDE")
+
+        events_response = self.client.get("/events/")
+        self.assertContains(events_response, "L’Intégration, c’est deux semaines")
+        self.assertContains(events_response, "Les SDF sont des soirées de fin de semestre")
+
+        home_response = self.client.get("/")
+        self.assertContains(home_response, "Calendrier Associatif")
+        self.assertContains(home_response, "Découvrir le calendrier")
+        self.assertContains(home_response, "Voir tous les événements")
+
+        partners_response = self.client.get("/partners/")
+        self.assertContains(partners_response, "Des avantages pour les adhérents")
+        self.assertContains(partners_response, "Boucherie Moderne")
+
+        tickets_response = self.client.get("/services/tickets/")
+        self.assertContains(
+            tickets_response,
+            "La plateforme de tickets centralise les demandes adressées aux services du BDE",
+        )
+        self.assertContains(tickets_response, "Organisation d’un événement")
+        self.assertContains(
+            tickets_response,
+            "À confirmer avec la commission Logistique.",
+        )
+
+        foyer_page = Page.objects.get(path="services/foyer")
+        foyer_page.title = "Foyer personnalisé"
+        foyer_page.description = ""
+        foyer_page.save(update_fields=["title", "description"])
+        create_missing_textareas(sender=None)
+        foyer_page.refresh_from_db()
+        self.assertEqual(foyer_page.title, "Foyer personnalisé")
+        self.assertEqual(
+            foyer_page.description,
+            DEFAULT_PAGE_CONTENTS["services/foyer"][1],
+        )
 
     def test_dynamic_showcase_views_status_template_and_common_data(self):
         routes = [

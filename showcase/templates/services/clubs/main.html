@@ -7,23 +7,30 @@
 <div class="container py-5">
 
     <!-- Hero Section -->
-    {% with title="Club & Associations" %}
-    {% with subtitle="Lorem ipsum dolor sit amet consectetur adipisicing elit. Numquam nam, quo facere tempore" %}
+    {% with title=content.hero_title|default:"Club & Associations"|editable_textarea:editable_textareas.hero_title %}
+    {% with subtitle=content.hero_subtitle|default:"La commission Club & Associations fait le lien entre l’administration, les clubs et les étudiants, et accompagne l’organisation d’événements pour dynamiser la vie étudiante."|editable_textarea:editable_textareas.hero_subtitle %}
     {% include "partials/hero.html" %}
     {% endwith %}{% endwith %}
 
     <!-- Construction Card -->
+    {% if under_construction %}
     {% include "partials/cards/construction.html" %}
+    {% endif %}
 
-    {% with title="Plateforme de dépôt d'évènements" %}
-    {% with subject="d'évènement" %}
+    <p class="text-justify mb-5">
+        {{ content.description|safe|editable_textarea:editable_textareas.description }}
+    </p>
+
+    {% with title=content.ticket_title|default:"Plateforme de dépôt d'évènements"|editable_textarea:editable_textareas.ticket_title %}
+    {% with subject=content.ticket_subject|default:"d'évènement"|editable_textarea:editable_textareas.ticket_subject %}
     {% include "partials/cards/tickets.html" %}
     {% endwith %}{% endwith %}
 
     <!-- Useful Email Addresses Section -->
     <div class="row mt-5 mb-5">
         <div class="col-lg-8 mx-auto">
-            <h2 class="mb-4">Adresses emails utiles</h2>
+            <h2 class="mb-4">{{ content.useful_emails_title|default:"Adresses emails utiles"|safe|editable_textarea:editable_textareas.useful_emails_title }}</h2>
+            <div class="mb-3">{{ content.commission_contacts|safe|editable_textarea:editable_textareas.commission_contacts }}</div>
             <div class="row g-3">
                 {% for contact in useful_contacts %}
                 <div class="col-md-6">

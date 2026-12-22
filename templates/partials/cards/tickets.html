@@ -10,13 +10,12 @@
             {{ title }}
         </h3>
         <p class="mb-0 lead">
-            Toutes les demandes {{ subject }} passent par la plateforme de tickets du BDE.
-            Une solution centralisée pour gérer vos demandes efficacement.
+            {{ content.ticket_description|default:"Toutes les demandes "|safe|editable_textarea:editable_textareas.ticket_description }}{{ subject }}{{ content.ticket_description_suffix|default:" passent par la plateforme de tickets du BDE. Une solution centralisée pour gérer vos demandes efficacement."|safe|editable_textarea:editable_textareas.ticket_description_suffix }}
         </p>
     </div>
     <div class="col-lg-4 text-lg-end">
         <a href="https://tickets.uttnetgroup.fr" class="btn btn-primary btn-lg px-5 py-3 shadow" target="_blank">
-            Accéder à la plateforme
+            {{ content.ticket_button|default:"Accéder à la plateforme"|safe|editable_textarea:editable_textareas.ticket_button }}
         </a>
     </div>
 </div>
@@ -25,11 +24,10 @@
 <div class="alert alert-info border-0 mt-4 mb-0">
     <div class="d-flex align-items-start">
         <div>
-            <h6 class="fw-bold mb-2">Mode de connexion SIA</h6>
+            <h6 class="fw-bold mb-2">{{ content.ticket_login_title|default:"Mode de connexion SIA"|safe|editable_textarea:editable_textareas.ticket_login_title }}</h6>
             <p class="mb-3 small">
-                Un compte du Système d'Information des Associations (SIA) est nécessaire.
-                Il peut se créer en 2 minutes <strong>avec votre adresse email @utt.fr</strong> via
-                <a href="https://links.uttnetgroup.fr/register" target="_blank" class="fw-bold">ce lien</a>.
+                {{ content.ticket_login_description|default:"Un compte du Système d'Information des Associations (SIA) est nécessaire. Il peut se créer en 2 minutes <strong>avec votre adresse email @utt.fr</strong> via"|safe|editable_textarea:editable_textareas.ticket_login_description }}
+                <a href="https://links.uttnetgroup.fr/register" target="_blank" class="fw-bold">{{ content.ticket_login_link|default:"ce lien"|safe|editable_textarea:editable_textareas.ticket_login_link }}</a>.
             </p>
         </div>
     </div>
@@ -38,6 +36,6 @@
 <hr>
 
 <a href="/services/tickets" class="btn btn-sm btn-outline-primary">
-    Comment utiliser la plateforme ?
+    {{ content.ticket_help_button|default:"Comment utiliser la plateforme ?"|safe|editable_textarea:editable_textareas.ticket_help_button }}
 </a>
 {% endblock %}

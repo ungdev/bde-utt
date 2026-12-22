@@ -7,6 +7,7 @@ from django.views.static import serve
 
 from bde.env import EnvConfig
 from bde.sitemaps import sitemaps
+from core.views import save_inline_text
 
 env = EnvConfig()
 ADMIN_URL = env.ADMIN_URL
@@ -31,6 +32,7 @@ urlpatterns = [
         name="django.contrib.sitemaps.views.sitemap",
     ),
     path("sso/", include("mozilla_django_oidc.urls")),
+    path("inline-text/save/", save_inline_text, name="save-inline-text"),
     path(ADMIN_URL, admin.site.urls),
 ]
 
