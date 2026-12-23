@@ -5,8 +5,8 @@
 {% block content %}
 
 <!-- Hero Section -->
-{% with title="Le Foyer" %}
-{% with subtitle="Lieu convivial animé par des bénévoles, où les cotisants profitent de snacks et boissons, le tout géré par la commission et le Bureau pour les stocks et le planning." %}
+{% with title=content.hero_title|default:"Le Foyer"|editable_textarea:editable_textareas.hero_title %}
+{% with subtitle=content.hero_subtitle|default:"Lieu convivial animé par des bénévoles, où les cotisants profitent de snacks et boissons, le tout géré par la commission et le Bureau pour les stocks et le planning."|editable_textarea:editable_textareas.hero_subtitle %}
 {% with src="/static/img/foyer.png" %}
 {% include "partials/heroWithPicture.html" %}
 {% endwith %}{% endwith %}{% endwith %}
@@ -14,40 +14,37 @@
 <div class="container py-5">
 
     <!-- Construction Card -->
+    {% if under_construction %}
     {% include "partials/cards/construction.html" %}
+    {% endif %}
 
     <!-- About -->
     <div class="row mb-5">
-        {% include "partials/title.html" with title="Qu'est-ce que le Foyer ?" %}
+        {% include "partials/title.html" with title=content.about_title|default:"Qu'est-ce que le Foyer ?"|editable_textarea:editable_textareas.about_title %}
         <p class="fs-5 text-justify">
-            Le foyer est un espace convivial où les étudiants peuvent se détendre entre les cours, profiter de
-            canapés et acheter des collations à prix coûtant s'ils sont cotisants BDE. Tenu par des étudiants
-            bénévoles, il est animé chaque jour par des permanenciers qui assurent le bar et peuvent promouvoir
-            leurs clubs ou organiser des activités en soirée comme des afterworks ou barcamps.
+            {{ content.about_description|default:"Le Foyer étudiant du BDE UTT est un espace détente situé dans le bâtiment N, où les étudiants peuvent se détendre entre les cours et profiter d’un espace convivial. L’espace est accessible à tous les étudiants de l’UTT. L’achat de snacks et de boissons non alcoolisées est réservé aux cotisants du BDE ; les non-cotisants peuvent acheter des cafés à un tarif légèrement supérieur.<br><br>Tenu par des étudiants bénévoles, il est animé chaque jour par des permanenciers qui assurent le bar et peuvent promouvoir leurs clubs ou organiser des activités en soirée comme des afterworks ou barcamps. Les responsables de la commission Foyer gèrent les stocks, tandis que le Bureau du BDE gère le calendrier et les demandes d’occupation pour les événements des clubs et associations."|safe|editable_textarea:editable_textareas.about_description }}
         </p>
     </div>
 
     <div class="row mb-5">
         <div class="col-lg-5 mx-auto">
-            {% include "partials/title.html" with title="Horaires d'ouverture" %}
+            {% include "partials/title.html" with title=content.hours_title|default:"Horaires d'ouverture"|editable_textarea:editable_textareas.hours_title %}
             <div class="d-flex justify-content-center align-items-center gap-4">
-                <span class="badge bg-primary fs-3 ">9h30</span>
+                <span class="badge bg-primary fs-3 ">{{ content.opening_time|default:"9h30"|safe|editable_textarea:editable_textareas.opening_time }}</span>
                 <span class="text-muted">—</span>
-                <span class="badge bg-primary fs-3 ">18h00</span>
+                <span class="badge bg-primary fs-3 ">{{ content.closing_time|default:"18h00"|safe|editable_textarea:editable_textareas.closing_time }}</span>
             </div>
             <p class="text-center mt-3 fs-5 text-justify">
-                Et plus tard lors des nombreux évènements associatifs: Afterworks, Barcamps, Club Bière, Karaoké, etc.
+                {{ content.hours_description|default:"Et plus tard lors des nombreux évènements associatifs: Afterworks, Barcamps, Club Bière, Karaoké, etc."|safe|editable_textarea:editable_textareas.hours_description }}
             </p>
         </div>
         <div class="col-lg-1 d-flex justify-content-center">
             <div style="border-left: 1px solid #dee2e6; height: auto;"></div>
         </div>
         <div class="col-lg-5 mx-auto">
-            {% include "partials/title.html" with title="Les viennoiseries" %}
+            {% include "partials/title.html" with title=content.pastries_title|default:"Les viennoiseries"|editable_textarea:editable_textareas.pastries_title %}
             <p class="text-center mt-3 fs-5 text-justify">
-                En plus des immuables croissants et pains au chocolat disponibles chaque jour, le foyer propose des
-                viennoiseries spéciales pour égayer vos pauses café: en fonction des jours, vous pourrez trouver
-                Torsade, Chausson aux pommes, Beignet, Pain aux raisins, Suisse...
+                {{ content.pastries_description|default:"En plus des immuables croissants et pains au chocolat disponibles chaque jour, le foyer propose des viennoiseries spéciales pour égayer vos pauses café: en fonction des jours, vous pourrez trouver Torsade, Chausson aux pommes, Beignet, Pain aux raisins, Suisse..."|safe|editable_textarea:editable_textareas.pastries_description }}
             </p>
         </div>
     </div>
@@ -57,20 +54,18 @@
 
     <div class="row mb-5">
         <div class="col-lg-5 mx-auto">
-            {% include "partials/title.html" with title="La musique" %}
+            {% include "partials/title.html" with title=content.music_title|default:"La musique"|editable_textarea:editable_textareas.music_title %}
             <p class="text-center mt-3 fs-5 text-justify">
-                La règle est simple: celui qui tiens la permnanence choisi la musique ! Ambiance conviviale, découvertes
-                musicales. L'occasion d'entendre les albums des groupes de l'UTT !
+                {{ content.music_description|default:"La règle est simple: celui qui tiens la permnanence choisi la musique ! Ambiance conviviale, découvertes musicales. L'occasion d'entendre les albums des groupes de l'UTT !"|safe|editable_textarea:editable_textareas.music_description }}
             </p>
         </div>
         <div class="col-lg-1 d-flex justify-content-center">
             <div style="border-left: 1px solid #dee2e6; height: auto;"></div>
         </div>
         <div class="col-lg-5 mx-auto">
-            {% include "partials/title.html" with title="Le bar" %}
+            {% include "partials/title.html" with title=content.bar_title|default:"Le bar"|editable_textarea:editable_textareas.bar_title %}
             <p class="text-center mt-3 fs-5 text-justify">
-                Tenu tout au long des journées par des clubs et associations étudiantes, c'est l'endroit rêvé pour
-                échanger avec eux, discuter de leurs passions, tout en commandant un café, une canette ou un snack !
+                {{ content.bar_description|default:"Tenu tout au long des journées par des clubs et associations étudiantes, c'est l'endroit rêvé pour échanger avec eux, discuter de leurs passions, tout en commandant un café, une canette ou un snack !"|safe|editable_textarea:editable_textareas.bar_description }}
             </p>
         </div>
     </div>

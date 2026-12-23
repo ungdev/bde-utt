@@ -1,0 +1,8 @@
+{% if member.profile and member.profile.picture %}
+<img src="{{ member.profile.picture_url }}" class="rounded-circle shadow-sm flex-shrink-0" alt="Photo de {{ member.first_name }} {{ member.last_name }}" style="width: {{ size }}px; height: {{ size }}px; object-fit: cover;">
+{% else %}
+<div class="rounded-circle shadow-sm flex-shrink-0 bg-primary-subtle text-primary
+    d-flex align-items-center justify-content-center fw-semibold" role="img" aria-label="Photo non renseignée pour {{ member.first_name }} {{ member.last_name }}" style="width: {{ size }}px; height: {{ size }}px;">
+    {{ member.avatar_initials }}
+</div>
+{% endif %}

@@ -8,12 +8,10 @@
     <div class="flex-shrink-0"></div>
     <div class="flex-grow-1">
         <h5 class="fw-bold mb-2">
-            Informations Livraisons
+            {{ content.delivery_title|default:"Informations Livraisons"|safe|editable_textarea:editable_textareas.delivery_title }}
         </h5>
         <p class="text-muted mb-0">
-            Les livraisons sont à déposer au <strong>Service Livraison</strong> de l'Université de
-            Technologie de Troyes au <strong>12 Av. Louis François Armand, 10430
-                Rosières-près-Troyes</strong>
+            {{ content.delivery_description|default:"Les livraisons sont à déposer au <strong>Service Livraison</strong> de l'Université de Technologie de Troyes au <strong>12 Av. Louis François Armand, 10430 Rosières-près-Troyes</strong>"|safe|editable_textarea:editable_textareas.delivery_description }}
         </p>
     </div>
 </div>

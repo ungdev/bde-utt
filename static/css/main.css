@@ -12,6 +12,11 @@ body>*:not(.parallax-background) {
     z-index: 1;
 }
 
+body > nav.fixed-top {
+    position: sticky;
+    top: 0;
+}
+
 nav {
     z-index: 2 !important;
 }

@@ -1,9 +1,29 @@
-.mypy_cache
-.venv
-__pycache__
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
 
-uploads
-staticfiles
+# Environnements virtuels
+.venv/
+
+# Cache et outils
+.mypy_cache/
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Git
+.git/
+
+# Fichiers sensibles
+.env
+.env.*
+
+# Données et fichiers générés
+uploads/
+staticfiles/
 static/robots.txt
 
-.env
+# uv
+.uv/

@@ -1,5 +1,6 @@
 from django.shortcuts import redirect, render
 from django.contrib.auth import logout
+from django.utils.http import url_has_allowed_host_and_scheme
 from bde.env import EnvConfig
 from utils.views import common_data
 
@@ -14,6 +15,12 @@ def admin_logout(request):
     if request.user.is_authenticated:
         logout(request)
     next_url = request.GET.get("next", "/")
+    if not url_has_allowed_host_and_scheme(
+        next_url,
+        allowed_hosts={request.get_host()},
+        require_https=request.is_secure(),
+    ):
+        next_url = "/"
     return redirect(next_url)
 
 
@@ -22,13 +29,7 @@ def legals(request):
         request,
         "legals.html",
         {
-            **common_data(
-                request,
-                seo={
-                    "title": "BDE UTT | Mentions legales",
-                    "description": "Mentions legales du site du Bureau des Etudiants de l'UTT.",
-                },
-            )
+            **common_data(request)
         },
     )
 
@@ -38,12 +39,6 @@ def privacy(request):
         request,
         "privacy.html",
         {
-            **common_data(
-                request,
-                seo={
-                    "title": "BDE UTT | Politique de confidentialite",
-                    "description": "Politique de confidentialite et traitement des donnees personnelles du site BDE UTT.",
-                },
-            )
+            **common_data(request)
         },
     )

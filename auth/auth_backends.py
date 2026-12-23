@@ -7,7 +7,8 @@
 import logging
 
 from django.conf import settings
-from django.contrib.auth.models import Group
+from django.contrib.auth.models import Group, Permission
+from auth.oidc_discovery import get_oidc_setting
 from mozilla_django_oidc.auth import (  # type: ignore[import-untyped]
     OIDCAuthenticationBackend,
 )
@@ -17,6 +18,10 @@ logger = logging.getLogger(__name__)
 
 
 class CustomOIDCBackend(OIDCAuthenticationBackend):
+
+    @staticmethod
+    def get_settings(attr, *args):
+        return get_oidc_setting(attr, *args)
 
     # Normalize the groups claim so downstream checks always work on a list[str].
     @staticmethod
@@ -43,6 +48,7 @@ class CustomOIDCBackend(OIDCAuthenticationBackend):
     # - superuser comes only from OIDC_SUPERUSER_GROUP
     # - staff comes from superuser OR editor OIDC group
     # - editor Django group membership mirrors editor OIDC group presence
+    # - editor Django group receives content edit and audit view permissions
     def _sync_oidc_access(self, user, claims):
         oidc_groups = self._extract_groups(claims)
 
@@ -87,6 +93,25 @@ class CustomOIDCBackend(OIDCAuthenticationBackend):
 
         # Add or remove the editor Django group on every login to avoid drift.
         if has_editor_from_oidc:
+            required_codenames = (
+                "change_textarea",
+                "change_page",
+                "view_texteditlog",
+            )
+            required_permissions = list(
+                Permission.objects.filter(
+                    content_type__app_label="core",
+                    codename__in=required_codenames,
+                )
+            )
+            if len(required_permissions) != len(required_codenames):
+                logger.error(
+                    "Could not grant all inline editing permissions to Django "
+                    "editor group '%s'",
+                    editor_django_group_name,
+                )
+            else:
+                django_editor_group.permissions.add(*required_permissions)
             user.groups.add(django_editor_group)
         else:
             user.groups.remove(django_editor_group)

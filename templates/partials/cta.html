@@ -3,15 +3,15 @@
     <div class="row align-items-center g-4">
         <div class="col-lg-8">
             <h3 class="fw-bold mb-3">
-                {{ title|default:"Une question ? Besoin d'informations ?" }}
+                {% if title %}{{ title|safe }}{% elif content.cta_title %}{{ content.cta_title|safe|editable_textarea:editable_textareas.cta_title }}{% else %}Une question ? Besoin d'informations ?{% endif %}
             </h3>
             <p class="mb-0 lead">
-                {{ description|default:"Notre équipe est là pour vous accompagner. N'hésitez pas à nous contacter, nous serons ravis de vous répondre !" }}
+                {% if description %}{{ description|safe }}{% elif content.cta_description %}{{ content.cta_description|safe|editable_textarea:editable_textareas.cta_description }}{% else %}Notre équipe est là pour vous accompagner. N'hésitez pas à nous contacter, nous serons ravis de vous répondre !{% endif %}
             </p>
         </div>
         <div class="col-lg-4 text-lg-end">
             <a href="/contacts" class="btn btn-light btn-lg px-5 py-3 shadow">
-                Nous Contacter
+                {% if content.cta_button %}{{ content.cta_button|safe|editable_textarea:editable_textareas.cta_button }}{% else %}Nous Contacter{% endif %}
             </a>
         </div>
     </div>

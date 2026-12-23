@@ -6,38 +6,31 @@
 
 <div class="container py-5">
     <!-- Hero Section -->
-    {% with title="Prêt de Matériel" %}
-    {% with subtitle="La commission Logistique gère le prêt, l'installation, la maintenance et le renouvellement du matériel événementiel, avec caution selon le statut de l'étudiant." %}
+    {% with title=content.hero_title|default:"Prêt de Matériel"|editable_textarea:editable_textareas.hero_title %}
+    {% with subtitle=content.hero_subtitle|default:"La commission Logistique gère le prêt, l'installation, la maintenance et le renouvellement du matériel événementiel, avec caution selon le statut de l'étudiant."|editable_textarea:editable_textareas.hero_subtitle %}
     {% include "partials/hero.html" %}
     {% endwith %}{% endwith %}
 
     <!-- Construction Card -->
+    {% if under_construction %}
     {% include "partials/cards/construction.html" %}
+    {% endif %}
 
     <p class="text-justify mb-5">
-        Le BDE UTT possède du matériel utilisé lors d'évènements ponctuels ou prêté à des associations (UTT ou
-        extérieures).
-        Cette commission s'occupe de la gestion des prêts, c'est-à-dire du calendrier, de la mise à disposition et du
-        retour du matériel. Elle a également pour charge l'installation du matériel sur certains évènements ainsi que la
-        maintenance du matériel.
+        {{ content.description_1|default:"Le BDE UTT possède du matériel utilisé lors d'évènements ponctuels ou prêté à des associations (UTT ou extérieures). Cette commission s'occupe de la gestion des prêts, c'est-à-dire du calendrier, de la mise à disposition et du retour du matériel. Elle a également pour charge l'installation du matériel sur certains évènements ainsi que la maintenance du matériel."|safe|editable_textarea:editable_textareas.description_1 }}
     </p>
 
     <p class="text-justify mb-5">
-        La commission Logistique doit être capable d'évaluer les besoins de remplacement de matériel. La décision
-        d'achat de nouveaux matériels se fait en accord avec le Bureau du BDE UTT.
+        {{ content.description_2|default:"La commission Logistique doit être capable d'évaluer les besoins de remplacement de matériel. La décision d'achat de nouveaux matériels se fait en accord avec le Bureau du BDE UTT."|safe|editable_textarea:editable_textareas.description_2 }}
     </p>
 
     <p class="text-justify mb-5">
-        Chaque étudiant cotisant au BDE UTT peut louer du matériel de manière gratuite (tentes,appareils à crêpes,
-        raclette, fondue, guirlande...). Néanmoins, une caution peut lui être demandée selon le matériel souhaité.
-        Pour les étudiants non cotisants, du matériel peut être loué mais la caution sera alors systématiquement
-        demandée. Tous les outils de bricolage, eux, ne peuvent pas être prêtés dans la mesure où ils nécessitent des
-        EPI.
+        {{ content.description_3|default:"Chaque étudiant cotisant au BDE UTT peut louer du matériel de manière gratuite (tentes,appareils à crêpes, raclette, fondue, guirlande...). Néanmoins, une caution peut lui être demandée selon le matériel souhaité. Pour les étudiants non cotisants, du matériel peut être loué mais la caution sera alors systématiquement demandée. Tous les outils de bricolage, eux, ne peuvent pas être prêtés dans la mesure où ils nécessitent des EPI."|safe|editable_textarea:editable_textareas.description_3 }}
     </p>
 
     <!-- Tickets Section -->
-    {% with title="Plateforme de demande Logistique" %}
-    {% with subject="de prêt" %}
+    {% with title=content.ticket_title|default:"Plateforme de demande Logistique"|editable_textarea:editable_textareas.ticket_title %}
+    {% with subject=content.ticket_subject|default:"de prêt"|editable_textarea:editable_textareas.ticket_subject %}
     {% include "partials/cards/tickets.html" %}
     {% endwith %}{% endwith %}
 

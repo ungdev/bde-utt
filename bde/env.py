@@ -34,7 +34,11 @@ class EnvConfig:
 
     @property
     def ALLOWED_HOSTS(self) -> list:
-        return self.get("ALLOWED_HOSTS", "").split(",")
+        return [
+            host.strip()
+            for host in self.get("ALLOWED_HOSTS", "").split(",")
+            if host.strip()
+        ]
 
     @property
     def CSRF_TRUSTED_ORIGINS(self) -> list:
@@ -89,6 +93,10 @@ class EnvConfig:
         return self.get("OIDC_OP_AUTHORIZATION_ENDPOINT", "")
 
     @property
+    def OIDC_OP_DISCOVERY_ENDPOINT(self) -> str:
+        return self.get("OIDC_OP_DISCOVERY_ENDPOINT", "")
+
+    @property
     def OIDC_OP_TOKEN_ENDPOINT(self) -> str:
         return self.get("OIDC_OP_TOKEN_ENDPOINT", "")
 
@@ -110,11 +118,13 @@ class EnvConfig:
 
     @property
     def OIDC_RP_SIGN_ALGO(self) -> str:
-        return self.get("OIDC_RP_SIGN_ALGO", "")
+        return self.get("OIDC_RP_SIGN_ALGO", "RS256") or "RS256"
 
     @property
     def OIDC_RP_SCOPES(self) -> str:
-        return self.get("OIDC_RP_SCOPES", "")
+        return self.get("OIDC_RP_SCOPES", "openid email profile") or (
+            "openid email profile"
+        )
 
     @property
     def OIDC_SUPERUSER_GROUP(self) -> str:

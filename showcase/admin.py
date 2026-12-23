@@ -5,6 +5,12 @@ from .models import Partner, BDEEmail, BDEPhone, UsefulContact
 @admin.register(Partner)
 class PartnerAdmin(admin.ModelAdmin):
     list_display = ("name", "order", "url", "enable")
+    list_display_links = ("name",)
+    list_editable = ("order", "enable")
+    list_filter = ("enable",)
+    search_fields = ("name", "description", "url")
+    ordering = ("order", "name")
+    list_per_page = 25
     actions = [
         "make_enabled",
         "make_disabled",
@@ -51,6 +57,10 @@ class BDEEmailAdmin(admin.ModelAdmin):
     )
 
     list_display = ("name", "email")
+    list_display_links = ("name",)
+    list_editable = ("email",)
+    search_fields = ("name", "email")
+    ordering = ("name",)
 
 
 @admin.register(BDEPhone)
@@ -66,6 +76,10 @@ class BDEPhoneAdmin(admin.ModelAdmin):
     )
 
     list_display = ("name", "phone_number")
+    list_display_links = ("name",)
+    list_editable = ("phone_number",)
+    search_fields = ("name", "phone_number")
+    ordering = ("name",)
 
 
 @admin.register(UsefulContact)
@@ -81,3 +95,7 @@ class UsefulContactAdmin(admin.ModelAdmin):
     )
 
     list_display = ("name", "email")
+    list_display_links = ("name",)
+    list_editable = ("email",)
+    search_fields = ("name", "email")
+    ordering = ("name",)
