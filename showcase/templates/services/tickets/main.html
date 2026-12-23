@@ -66,6 +66,8 @@
                     </div>
                     <p class="mb-2">
                         {{ content.ticket_category_description_3|safe|editable_textarea:editable_textareas.ticket_category_description_3 }}
+                        Pour un remboursement, joindre la
+                        <a href="/services/treasury/#remboursement" class="fw-bold">note de frais</a> complétée.
                     </p>
                     <small class="text-muted">⏱ {{ content.ticket_deadline_label|default:"Délais :"|safe|editable_textarea:editable_textareas.ticket_deadline_label }} <b>{{ content.ticket_category_deadline_3|safe|editable_textarea:editable_textareas.ticket_category_deadline_3 }}</b></small>
                 </div>

@@ -1,4 +1,5 @@
 from django.contrib.auth import get_user_model
+from django.contrib.staticfiles import finders
 from django.test import TestCase
 from django.urls import reverse
 
@@ -359,6 +360,18 @@ class ShowcaseViewsTest(TestCase):
         self.assertEqual(response.status_code, 200)
         self.assertTemplateUsed(response, "services/clubs/main.html")
         self.assertContains(response, "sport@example.com")
+
+    def test_treasury_view_offers_expense_form(self):
+        response = self.client.get("/services/treasury/")
+
+        self.assertContains(response, 'id="remboursement"')
+        self.assertContains(response, 'href="/static/docs/note-de-frais-bde-utt.pdf"')
+        self.assertIsNotNone(finders.find("docs/note-de-frais-bde-utt.pdf"))
+
+    def test_tickets_view_links_to_expense_form(self):
+        response = self.client.get("/services/tickets/")
+
+        self.assertContains(response, 'href="/services/treasury/#remboursement"')
 
     def test_events_calendar_settings(self):
         Setting.objects.create(key="google_calendar_src", value="calendar-src")
